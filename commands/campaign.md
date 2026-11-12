@@ -1,16 +1,20 @@
 ---
 description: Run Phase B for one campaign — brief, strategy and calendar, frozen creative brief, parallel copy, design, video and ads, brand review loop, tracking check, and the client approval pack.
-argument-hint: <client> [campaign name or number, or blank for next in roadmap]
+argument-hint: [campaign name or number, or blank for next in roadmap]
 ---
 
 Run **Phase B — the campaign loop** for: $ARGUMENTS
 
-Blank campaign means the next unlaunched campaign in `clients/<client>/foundation/roadmap.md`.
+Run from the root of the client's own repository. The client is the repo; its name and slug are
+in the **Client** table of `CONVENTIONS.md`. If `foundation/roadmap.md` does not exist here, stop:
+this is not an onboarded client repo — run `/onboard` first.
+
+Blank campaign means the next unlaunched campaign in `foundation/roadmap.md`.
 
 ## C.0 — mandatory preamble
 
-Read `clients/<client>/playbook.md` **first**. Every agent in this loop reads it before acting.
-Then `CONVENTIONS.md` (and the client override, if any) and the foundation documents.
+Read `playbook.md` **first**. Every agent in this loop reads it before acting.
+Then `CONVENTIONS.md` and the foundation documents.
 
 Skipping this is how a campaign retests a hook that already failed.
 

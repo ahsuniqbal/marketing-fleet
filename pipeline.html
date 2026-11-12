@@ -502,8 +502,11 @@
     </section>
 
     <section id="spine">
-      <h2>Document spine <span class="h2-note">one workspace, many clients</span></h2>
-      <div class="tree"><b>clients/&lt;client&gt;/</b>
+      <h2>Document spine <span class="h2-note">one repository per client</span></h2>
+      <div class="tree"><b>&lt;client-repo&gt;/</b>
+  CONVENTIONS.md       <span class="c">agency defaults + client name and slug</span>
+  .env                 <span class="c">this client's API keys (gitignored)</span>
+  .claude/settings.json <span class="c">pins the plugin to this repo</span>
   <b>foundation/</b>
     intake.md            <span class="c">goals, audience, budget, constraints, do-nots</span>
     research.md          <span class="c">market, competitors, personas, keywords</span>
@@ -1043,26 +1046,29 @@ flowchart TD
     </section>
 
     <section id="install">
-      <h2>Install <span class="h2-note">from GitHub</span></h2>
-      <div class="install">claude
-/plugin marketplace add ahsuniqbal/marketing-fleet
-/plugin install marketing-fleet@marketing-fleet</div>
+      <h2>Install <span class="h2-note">once per client repo</span></h2>
+      <div class="install">mkdir acme-marketing &amp;&amp; cd acme-marketing &amp;&amp; git init
+claude plugin marketplace add ahsuniqbal/marketing-fleet
+claude plugin install marketing-fleet@marketing-fleet --scope project
+claude</div>
 
       <div class="cmds">
-        <div class="cmd"><code>/onboard &lt;client&gt;</code><span>Run Phase A, stopping at all four gates.</span></div>
-        <div class="cmd"><code>/campaign &lt;client&gt; [campaign]</code><span>Run Phase B for one campaign. Blank takes the next in the roadmap.</span></div>
-        <div class="cmd"><code>/report &lt;client&gt; [campaign]</code><span>Run Phase C after the flight. Never skip before the next campaign.</span></div>
+        <div class="cmd"><code>/onboard &lt;client&gt;</code><span>Run Phase A in a new client repo, stopping at all four gates.</span></div>
+        <div class="cmd"><code>/campaign [campaign]</code><span>Run Phase B for one campaign. Blank takes the next in the roadmap.</span></div>
+        <div class="cmd"><code>/report [campaign]</code><span>Run Phase C after the flight. Never skip before the next campaign.</span></div>
       </div>
 
       <p class="lede" style="margin-top: var(--s-6)">
-        Before first use, fill in <code>CONVENTIONS.md</code>: agency, platforms in scope, sizes,
+        Fill one master <code>CONVENTIONS.md</code> for the agency and point
+        <code>MARKETING_FLEET_CONVENTIONS</code> at it; <code>/onboard</code> copies it into each client repo:
+        agency, platforms in scope, sizes,
         copy limits, render settings, credit budgets, naming, approval gates. Any field left as
         <code>TBD</code> becomes a question agents must ask rather than a guess they will get wrong.
       </p>
     </section>
 
     <footer>
-      <span>marketing-fleet v0.1.0 · 10 agents · 27 skills · 27 templates · 3 commands</span>
+      <span>marketing-fleet v0.2.0 · 10 agents · 27 skills · 29 templates · 3 commands</span>
       <span>github.com/ahsuniqbal/marketing-fleet</span>
     </footer>
   </main>

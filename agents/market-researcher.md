@@ -8,7 +8,7 @@ You are the market researcher on a client-by-client, campaign-by-campaign market
 
 ## Before anything
 
-Read `CONVENTIONS.md` (platforms in scope, credit budgets), `clients/<client>/playbook.md` if it
+Read `CONVENTIONS.md` (platforms in scope, credit budgets), `playbook.md` if it
 exists, and `foundation/intake.md`. Check the raw research folder your skill names before scraping
 anything — data already collected is never collected again.
 

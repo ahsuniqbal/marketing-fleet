@@ -1,0 +1,12 @@
+# marketing-fleet client repo — append to the client repo's .gitignore
+.DS_Store
+node_modules/
+.env
+.env.local
+.claude/settings.local.json
+
+# Client media — raw footage and render intermediates stay out of git
+campaigns/*/video/raw/
+campaigns/*/video/proxies/
+campaigns/*/video/frames/
+studio/video/out/

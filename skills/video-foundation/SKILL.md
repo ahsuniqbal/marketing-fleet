@@ -9,7 +9,7 @@ description: Scaffold a client's Remotion video project wired to tokens.json, wi
 **Reads:** `foundation/brand-kit/` (tokens, logos, fonts, motion tokens),
 `foundation/voice-guide.md` (voiceover direction), `CONVENTIONS.md` (fps, codec, loudness,
 caption rules)
-**Writes:** `clients/<client>/studio/video/`
+**Writes:** `studio/video/`
 
 Every video in every campaign — motion pieces and footage edits — is built from these
 compositions. They carry the brand's motion, type, and caption style, so a reel made in month
@@ -19,21 +19,21 @@ six matches one made in month one.
 
 Remotion is free for individuals and companies of up to three people; larger companies need a
 company license (remotion.dev/license). Record in `studio/video/README.md` which applies to this
-workspace. If unknown, ask before scaffolding.
+agency. If unknown, ask before scaffolding.
 
 ## Where tooling runs
 
 Run every `npm`, `npx`, `remotion`, and `playwright` command from inside `studio/video/`
-(`cd clients/<client>/studio/video` first, or `npm --prefix`). Never at the client root or the
-workspace root: that leaves a stray `package-lock.json`, `node_modules/`, `.cache/`, and
-`.remotion/` in `clients/<client>/`. All dependencies live in `studio/video/package.json`.
+(`cd studio/video` first, or `npm --prefix`). Never at the repo root: that leaves a stray
+`package-lock.json`, `node_modules/`, `.cache/`, and `.remotion/` in the client repo.
+All dependencies live in `studio/video/package.json`.
 
 ## Procedure
 
 1. **Scaffold.** In `studio/video/`: `npx create-video@latest` with the blank TypeScript
    template. Pin the Remotion version; all `remotion` and `@remotion/*` packages must share it.
 2. **Tokens.** `studio/video/src/tokens.ts` imports `../../../foundation/brand-kit/tokens.json`
-   (three levels up: `src/` → `video/` → `studio/` → client). Load brand fonts with
+   (three levels up: `src/` → `video/` → `studio/` → repo root). Load brand fonts with
    `@remotion/google-fonts` or `@remotion/fonts` from `brand-kit/fonts/`. No color, font, or
    timing literal elsewhere. Read tokens by their exact paths in `tokens.json` — durations are
    `motion.duration.fast`, `motion.duration.base`, `motion.duration.slow` (ms), easings are

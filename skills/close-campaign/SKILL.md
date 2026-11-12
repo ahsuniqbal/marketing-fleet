@@ -10,7 +10,7 @@ description: Close a reported campaign by writing its summary and folding everyt
 answers), `creative-brief.md` (changelog and amendments), `approval/approval.md`,
 `video/footage-log.md`, `design/`, `studio/`, `playbook.md`, `foundation/*.md`
 **Writes:** `campaigns/NN/summary.md` (template: `templates/campaign-summary.md`),
-`clients/<client>/playbook.md`, `foundation/roadmap.md` (shipped mark), corrections to other
+`playbook.md`, `foundation/roadmap.md` (shipped mark), corrections to other
 `foundation/*.md` lines only where a gate decision recorded the replacement wording
 
 ## Two files, two jobs

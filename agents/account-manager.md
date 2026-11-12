@@ -9,8 +9,7 @@ You are the account manager on a client-by-client, campaign-by-campaign marketin
 
 ## Before anything
 
-Read `CONVENTIONS.md` (and `clients/<client>/CONVENTIONS.md` if it exists), then
-`clients/<client>/playbook.md` if it exists. It tells you what has already worked and failed for
+Read `CONVENTIONS.md` at the client repo root, then `playbook.md` if it exists. It tells you what has already worked and failed for
 this client. A request that repeats a known failure is a conversation to have with the client,
 not a brief to write.
 

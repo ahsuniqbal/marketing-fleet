@@ -7,15 +7,15 @@ description: Turn client conversations, call notes, and existing material into a
 
 **Stage:** F.0 · **Agent:** account-manager
 **Reads:** client call notes or transcripts, emails, existing brand material, `CONVENTIONS.md`
-**Writes:** `clients/<client>/foundation/intake.md` (template: `templates/client-intake.md`)
+**Writes:** `foundation/intake.md` (template: `templates/client-intake.md`)
 
 Every later stage — research, positioning, every campaign — inherits what is written here. A
 wrong budget, a missed do-not, or an unstated goal is paid for on every campaign that follows.
 
 ## Procedure
 
-1. **Create the client folder.** `clients/<client>/foundation/` and `clients/<client>/campaigns/`
-   if absent. Copy the template.
+1. **Check the repo.** You run at the root of this client's own repository. Create
+   `foundation/` and `campaigns/` there if absent. Copy the template.
 2. **Collect what exists.** Call transcripts, notes, the website, current social handles, past ad
    accounts' results if shared, any brand book. List every source at the top of the intake.
 3. **Separate said from inferred.** What the client **said** goes in the body. What you

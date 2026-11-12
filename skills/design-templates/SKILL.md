@@ -8,7 +8,7 @@ description: Build a client's base creative templates as React components driven
 **Stage:** F.3b · **Agent:** graphic-designer
 **Reads:** `foundation/brand-kit/` (tokens, logos, fonts, rules),
 `foundation/social-research.md` (format mix), `CONVENTIONS.md` (creative sizes, render settings)
-**Writes:** `clients/<client>/studio/creatives/`
+**Writes:** `studio/creatives/`
 
 Every static creative in every campaign is an instance of these templates. Building them once,
 from tokens, is what makes campaign 7 look like campaign 1 — and what makes producing forty
@@ -35,9 +35,9 @@ the page signals ready (`document.fonts.ready`).
 ## Where tooling runs
 
 Run every `npm`, `npx`, `remotion`, and `playwright` command from inside `studio/creatives/`
-(`cd clients/<client>/studio/creatives` first, or `npm --prefix`). Never at the client root or the
-workspace root: that leaves a stray `package-lock.json`, `node_modules/`, `.cache/`, and
-`.remotion/` in `clients/<client>/`. All dependencies live in `studio/creatives/package.json`.
+(`cd studio/creatives` first, or `npm --prefix`). Never at the repo root: that leaves a stray
+`package-lock.json`, `node_modules/`, `.cache/`, and `.remotion/` in the client repo.
+All dependencies live in `studio/creatives/package.json`.
 
 ## Procedure
 

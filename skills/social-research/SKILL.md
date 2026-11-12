@@ -8,8 +8,8 @@ description: Analyse competitors' and the category's social content on Instagram
 **Stage:** F.1b · **Agent:** market-researcher
 **Reads:** `foundation/intake.md`, the competitor list in `foundation/research.md` (or the
 client's named competitors if it is not written yet), `CONVENTIONS.md` credit budgets
-**Writes:** `clients/<client>/foundation/social-research.md` (template:
-`templates/client-social-research.md`), `clients/<client>/foundation/research/raw/`
+**Writes:** `foundation/social-research.md` (template:
+`templates/client-social-research.md`), `foundation/research/raw/`
 
 The content calendar's format mix, every hook, and every posting time trace back here. Guesses
 about "what works on Instagram" are replaced by what is working for this category, this month.
@@ -18,19 +18,19 @@ about "what works on Instagram" are replaced by what is working for this categor
 
 Collect only public posts, public profiles, and public ad libraries. No logins to other people's
 accounts, no private data, no personal data beyond public handles. Each platform's terms apply
-to the workspace owner; note in the document that the analysis is of public data.
+to the agency; note in the document that the analysis is of public data.
 
 ## Credit guards — Apify free tier
 
-1. **Check `clients/<client>/foundation/research/raw/` first.** If a profile was scraped within the last 30 days, reuse it.
+1. **Check `foundation/research/raw/` first.** If a profile was scraped within the last 30 days, reuse it.
    Never scrape the same thing twice.
 2. **Estimate before every run.** Actor, profiles, results per profile, and expected cost
    against the remaining monthly credit. State it before running.
 3. **Cap results** to the `CONVENTIONS.md` budget (default: 50 posts per profile, 10 profiles).
    Last 90 days only.
 4. **Save raw output** as
-   `clients/<client>/foundation/research/raw/<platform>-<handle>-<YYYY-MM-DD>.json` before
-   analysing. This is the only raw folder — never create `clients/<client>/research/`.
+   `foundation/research/raw/<platform>-<handle>-<YYYY-MM-DD>.json` before
+   analysing. This is the only raw folder — never create a top-level `research/`.
 5. If `APIFY_TOKEN` is missing or the credit is spent, stop and tell the user. Do not switch to
    a paid tool on your own.
 

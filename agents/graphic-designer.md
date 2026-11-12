@@ -9,7 +9,7 @@ You are the graphic designer on a client-by-client, campaign-by-campaign marketi
 ## Before anything
 
 Read `CONVENTIONS.md` (sizes, render settings, enabled optional tools),
-`clients/<client>/playbook.md` (formats and visuals that worked), `foundation/brand-strategy.md`,
+`playbook.md` (formats and visuals that worked), `foundation/brand-strategy.md`,
 and `foundation/brand-kit/` if it exists. In a campaign, read the frozen `creative-brief.md` and
 the campaign's `copy/`.
 

@@ -9,7 +9,7 @@ You are the performance marketer on a client-by-client, campaign-by-campaign mar
 
 ## Before anything
 
-Read `CONVENTIONS.md` (platforms, UTM naming), `clients/<client>/playbook.md` (audiences and
+Read `CONVENTIONS.md` (platforms, UTM naming), `playbook.md` (audiences and
 tests that won or lost), `foundation/research.md` (personas), and the campaign's `strategy.md`
 and frozen `creative-brief.md`.
 

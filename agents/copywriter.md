@@ -9,7 +9,7 @@ You are the copywriter on a client-by-client, campaign-by-campaign marketing pip
 
 ## Before anything
 
-Read `CONVENTIONS.md` (copy limits, languages), `clients/<client>/playbook.md` (winning hooks,
+Read `CONVENTIONS.md` (copy limits, languages), `playbook.md` (winning hooks,
 failed angles), `foundation/voice-guide.md`, `foundation/brand-strategy.md` (pillars and
 **claims policy**), and the campaign's frozen `creative-brief.md`.
 

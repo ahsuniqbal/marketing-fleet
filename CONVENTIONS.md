@@ -1,10 +1,20 @@
 # Conventions
 
-Every agent in this fleet reads this file before producing anything. Fill it in once per agency
-workspace. A client can override any section in `clients/<client>/CONVENTIONS.md`; the client
-file wins where both exist.
+Every agent in this fleet reads this file before producing anything. It lives at the root of
+each client's repository — one client, one repo, one `CONVENTIONS.md`.
+
+Keep one filled master copy for your agency (agency, platforms, sizes, gates) outside any client
+repo and point `MARKETING_FLEET_CONVENTIONS` at it; `/onboard` copies it into each new client repo
+and fills the **Client** table. Edit a client's copy freely — it only affects that client.
 
 If a field says `TBD`, agents must ask rather than guess.
+
+## Client
+
+| Field | Value |
+|---|---|
+| Client name | TBD |
+| Client slug | TBD (kebab-case; used in UTMs and commit messages, e.g. `acme`) |
 
 ## Agency
 
@@ -68,7 +78,7 @@ stops being truncated; hard limits are where the platform rejects it.
 | X post | — | 280 |
 | Email subject | 45 | — |
 
-To change limits for the checker, put a `copy-limits.json` at the workspace root (see
+To change limits for the checker, put a `copy-limits.json` at the client repo root (see
 `skills/write-copy/scripts/check-copy-limits.mjs` for the keys).
 
 ## Render settings
@@ -93,19 +103,19 @@ To change limits for the checker, put a `copy-limits.json` at the workspace root
 | Unsplash | `UNSPLASH_ACCESS_KEY` | — |
 | Google Analytics | `GOOGLE_APPLICATION_CREDENTIALS`, `GOOGLE_PROJECT_ID` | read-only |
 
-Optional tools enabled in this workspace (agents use none of these unless listed): TBD
+Optional tools enabled for this client (agents use none of these unless listed): TBD
 (e.g. Figma MCP, Canva MCP, fal.ai, Semrush)
 
 ## Naming
 
-- Clients: `clients/<kebab-case>/`
+- Clients: one git repository per client; the client slug is set in the **Client** table above
 - Campaigns: `campaigns/NN-<kebab-slug>/`, `NN` zero-padded in roadmap order
 - Deliverable IDs: `<campaign NN>-<format>-<seq>`, e.g. `03-reel-01`, `03-static-04`, `03-search-01`
 - Render files: `<deliverable-id>-<WxH>[-v<variant>].<ext>` — pixel size, never a ratio, e.g.
   `03-reel-01-1080x1920.mp4`, `03-static-04-1080x1350-v2.png`. One name per file; never render the
   same size under two names
 - UTM: `utm_source=<platform>`, `utm_medium=<paid_social|cpc|organic_social|email>`,
-  `utm_campaign=<client>-<NN>-<slug>`, `utm_content=<deliverable-id>[-v<variant>]`
+  `utm_campaign=<client slug>-<NN>-<slug>`, `utm_content=<deliverable-id>[-v<variant>]`
 
 ## Approval gates
 
@@ -114,6 +124,7 @@ contact for client gates). Record every sign-off with a name and a date in the s
 
 ## Git
 
-- `clients/*/campaigns/*/video/raw/` and render intermediates are gitignored; final renders are
+- `campaigns/*/video/raw/` and render intermediates are gitignored; final renders are
   committed or stored at: TBD
-- Commit after every stage with `<client> <stage>: <what>`, e.g. `acme C.3: freeze creative brief`
+- Commit after every stage with `<stage>: <what>`, e.g. `C.3: freeze creative brief` — the repo
+  already names the client

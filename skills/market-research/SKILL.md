@@ -7,8 +7,8 @@ description: Research a client's market, competitors, audience, and search deman
 
 **Stage:** F.1a · **Agent:** market-researcher
 **Reads:** `foundation/intake.md`, `CONVENTIONS.md`
-**Writes:** `clients/<client>/foundation/research.md` (template: `templates/client-research.md`),
-`clients/<client>/foundation/research/raw/` (saved page extracts, Trends and ad-library pulls,
+**Writes:** `foundation/research.md` (template: `templates/client-research.md`),
+`foundation/research/raw/` (saved page extracts, Trends and ad-library pulls,
 named `<source>-<subject>-<YYYY-MM-DD>.<ext>`)
 
 Positioning, voice, and every campaign target are built on this document. Research that repeats

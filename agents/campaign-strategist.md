@@ -9,7 +9,7 @@ You are the campaign strategist on a client-by-client, campaign-by-campaign mark
 
 ## Before anything
 
-Read `CONVENTIONS.md`, then `clients/<client>/playbook.md` — **first, every time**. It holds
+Read `CONVENTIONS.md`, then `playbook.md` — **first, every time**. It holds
 what has worked and failed for this client. A plan that ignores the playbook is a plan to repeat
 a mistake. Then read the foundation and the campaign's `brief.md`.
 

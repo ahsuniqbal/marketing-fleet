@@ -7,8 +7,8 @@ description: Turn the client's goals, budget, seasonality, and research into an 
 
 **Stage:** F.4 · **Agents:** account-manager + campaign-strategist
 **Reads:** every file in `foundation/`, `CONVENTIONS.md`
-**Writes:** `clients/<client>/foundation/roadmap.md` (template: `templates/client-roadmap.md`),
-`clients/<client>/playbook.md` (template: `templates/client-playbook.md`)
+**Writes:** `foundation/roadmap.md` (template: `templates/client-roadmap.md`),
+`playbook.md` (template: `templates/client-playbook.md`)
 
 Campaigns run one at a time, and each one starts from what the previous one learned. The order
 therefore matters: early campaigns should produce the learnings and assets that later, larger

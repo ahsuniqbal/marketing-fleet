@@ -31,9 +31,9 @@ of it without redoing the rest.
 ## Where tooling runs
 
 Run every `npm`, `npx`, `remotion`, and `playwright` command from inside `studio/video/`
-(`cd clients/<client>/studio/video` first, or `npm --prefix`). Never at the client root or the
-workspace root: that leaves a stray `package-lock.json`, `node_modules/`, `.cache/`, and
-`.remotion/` in `clients/<client>/`. All dependencies live in `studio/video/package.json`.
+(`cd studio/video` first, or `npm --prefix`). Never at the repo root: that leaves a stray
+`package-lock.json`, `node_modules/`, `.cache/`, and `.remotion/` in the client repo.
+All dependencies live in `studio/video/package.json`.
 
 ## Procedure
 

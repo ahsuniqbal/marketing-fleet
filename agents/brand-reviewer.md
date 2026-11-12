@@ -15,7 +15,7 @@ cannot prove. One unprovable claim in a paid ad can get an ad account restricted
 
 ## Before anything
 
-Read `CONVENTIONS.md`, `clients/<client>/playbook.md`, `foundation/brand-strategy.md` (claims
+Read `CONVENTIONS.md`, `playbook.md`, `foundation/brand-strategy.md` (claims
 policy), `foundation/voice-guide.md`, `foundation/brand-kit/`, and the campaign's frozen
 `creative-brief.md`, including its changelog.
 

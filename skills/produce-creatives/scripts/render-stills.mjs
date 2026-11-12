@@ -55,7 +55,7 @@ function loadPlaywright() {
     console.error(
       [
         "Playwright is not installed in this directory (" + process.cwd() + ").",
-        "Run this from clients/<client>/studio/creatives/ after installing it there:",
+        "Run this from studio/creatives/ after installing it there:",
         "  npm i -D playwright && npx playwright install chromium",
       ].join("\n"),
     );

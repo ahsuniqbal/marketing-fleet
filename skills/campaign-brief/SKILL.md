@@ -6,9 +6,9 @@ description: Turn the next roadmap campaign plus fresh client input into an appr
 # Campaign brief
 
 **Stage:** C.1 · **Agent:** account-manager
-**Reads:** `clients/<client>/playbook.md` (first, always), `foundation/roadmap.md`,
+**Reads:** `playbook.md` (first, always), `foundation/roadmap.md`,
 `foundation/intake.md`, `foundation/brand-strategy.md`, new client input for this campaign
-**Writes:** `clients/<client>/campaigns/NN-<slug>/brief.md` (template: `templates/campaign-brief.md`)
+**Writes:** `campaigns/NN-<slug>/brief.md` (template: `templates/campaign-brief.md`)
 
 The brief is the client's truth for one campaign. Everything downstream — strategy, the frozen
 creative brief, every asset — is measured against it. A vague brief does not save time; it moves

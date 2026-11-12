@@ -7,22 +7,36 @@ Run **Phase A — Onboarding** for: $ARGUMENTS
 
 Once per client, before any campaign work.
 
+## One client, one repository
+
+Each client lives in its own git repository, with this plugin installed there. Run `/onboard`
+from the root of that client's repository — never from an agency-wide folder holding several
+clients, and never from inside this plugin. Every path in this fleet (`foundation/`,
+`campaigns/`, `studio/`, `playbook.md`, `CONVENTIONS.md`) is relative to the client repo root.
+
 ## Before starting
 
-1. Read `CONVENTIONS.md` at the workspace root. If it does not exist, copy it from this plugin's
-   `CONVENTIONS.md` and tell the user to fill it in. If a field this phase depends on says `TBD` (agency languages,
-   platforms in scope, approval gates), **ask the user** before F.0. Do not guess.
-2. Create `clients/<client>/foundation/`, `clients/<client>/campaigns/`, and
-   `clients/<client>/studio/` if absent. Client folder names are kebab-case.
-3. If the workspace `.gitignore` lacks the rules in `templates/workspace.gitignore`, append them.
-   Raw footage must never be committed. If the workspace has no `.gitattributes`, copy
-   `templates/workspace.gitattributes` there; if it has one, append any missing lines. This
+1. **Check the repo.** Confirm the working directory is a git repository (`git rev-parse
+   --show-toplevel`) and that you are at its root. If it is not a repo, offer to run `git init`.
+2. **Pin the plugin to the repo.** If `.claude/settings.json` lacks them, merge in the
+   `extraKnownMarketplaces` and `enabledPlugins` entries from `templates/client-repo-settings.json`.
+   Anyone who clones the repo and trusts the folder is then prompted to install marketing-fleet.
+3. **Conventions.** Read `CONVENTIONS.md` at the repo root. If it does not exist, copy it from
+   the agency's filled master copy at `$MARKETING_FLEET_CONVENTIONS` if that variable is set and
+   the file exists, otherwise from this plugin's `CONVENTIONS.md`. Fill the **Client** table
+   (name, and the kebab-case slug used in UTMs and commit messages) from $ARGUMENTS. If a field
+   this phase depends on says `TBD` (agency languages, platforms in scope, approval gates),
+   **ask the user** before F.0. Do not guess.
+4. **Folders.** Create `foundation/`, `campaigns/`, and `studio/` at the repo root if absent.
+5. **Git hygiene.** If the repo's `.gitignore` lacks the rules in `templates/client-repo.gitignore`,
+   append them. Raw footage must never be committed. If the repo has no `.gitattributes`, copy
+   `templates/client-repo.gitattributes` there; if it has one, append any missing lines. This
    stores PNG, JPG, and audio/video renders in Git LFS. Check `git lfs version`; if Git LFS is
    missing, tell the user to run `brew install git-lfs && git lfs install` before the first
    commit of media.
-4. Copy the relevant file from `templates/` as each stage starts.
-5. If the workspace has no `.env`, copy this plugin's `.env.example` there as `.env` and tell the
-   user to fill it and reload it (`set -a; source .env; set +a`) before restarting Claude.
+6. Copy the relevant file from `templates/` as each stage starts.
+7. **Keys.** If the repo has no `.env`, copy this plugin's `.env.example` there as `.env` and tell
+   the user to fill it and reload it (`set -a; source .env; set +a`) before restarting Claude.
    Check which keys are exported (`APIFY_TOKEN`, `PEXELS_API_KEY`, …). Report missing ones now,
    not when the stage that needs them fails.
 

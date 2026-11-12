@@ -44,7 +44,7 @@ You never change a deliverable. You find, evidence, and assign. The owner fixes 
 the first and last frame. Look at them — do not infer from the composition source.
 
 **Evidence lives in the repo.** Write every screenshot, frame, checker output, and diff straight
-to `clients/<client>/campaigns/NN/review-evidence/run-N/<id>/` — never to a temp or scratchpad
+to `campaigns/NN/review-evidence/run-N/<id>/` — never to a temp or scratchpad
 directory, and never "copy it in later". `review-log.md` cites these repo paths; `fix-review`
 and the next run open them. Evidence outside the repo is lost when the session ends.
 

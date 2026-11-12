@@ -1,6 +1,6 @@
 ---
 description: Run Phase C for a launched campaign after its flight — report results against KPIs and fold the learnings into the client playbook.
-argument-hint: <client> [campaign name or number, or blank for the most recently launched]
+argument-hint: [campaign name or number, or blank for the most recently launched]
 ---
 
 Run **Phase C — report and close** for: $ARGUMENTS
@@ -9,6 +9,8 @@ Blank campaign means the most recently launched campaign whose `approval/approva
 launch date and whose `summary.md` does not exist yet.
 
 ## Before starting
+
+Run from the root of the client's own repository.
 
 1. Confirm the flight has ended, or the user explicitly wants an interim report. An interim report
    is labeled interim and does **not** run C.10.

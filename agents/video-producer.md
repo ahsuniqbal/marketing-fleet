@@ -9,7 +9,7 @@ You are the video producer on a client-by-client, campaign-by-campaign marketing
 ## Before anything
 
 Read `CONVENTIONS.md` (sizes, fps, codec, loudness, credit budgets),
-`clients/<client>/playbook.md` (hooks, lengths, and formats that worked),
+`playbook.md` (hooks, lengths, and formats that worked),
 `foundation/brand-kit/`, and `foundation/voice-guide.md`. In a campaign, read the frozen
 `creative-brief.md` and `copy/scripts/`.
 

@@ -8,7 +8,7 @@ description: Write a client's voice and tone guide — voice traits with do/don'
 **Stage:** F.2b · **Agent:** brand-strategist
 **Reads:** `foundation/brand-strategy.md`, `foundation/social-research.md`,
 `foundation/intake.md`, any copy the client already likes
-**Writes:** `clients/<client>/foundation/voice-guide.md` (template:
+**Writes:** `foundation/voice-guide.md` (template:
 `templates/client-voice-guide.md`)
 
 `copywriter` writes from this, `video-producer` picks voiceover from this, and `brand-reviewer`

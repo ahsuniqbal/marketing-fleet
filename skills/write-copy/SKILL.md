@@ -39,7 +39,7 @@ written exactly as it will ship, in a format a script can validate.
 
    `${CLAUDE_SKILL_DIR}` is the folder holding this SKILL.md. Hard-limit errors (exit 1) must be
    fixed. Recommended-limit warnings may stay only with a reason in the variant rationale (e.g.
-   long-form primary text being tested deliberately). A `copy-limits.json` at the workspace root
+   long-form primary text being tested deliberately). A `copy-limits.json` at the client repo root
    overrides the defaults. Paste the final output into the file's "Checker output" section.
 8. **Hand over.** Set `Status: ready-for-review`; update `copy_ref` in `calendar.csv`; tell the
    graphic-designer and performance-marketer which IDs are ready.

@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "marketing-fleet": {
+      "source": {
+        "source": "github",
+        "repo": "ahsuniqbal/marketing-fleet"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "marketing-fleet@marketing-fleet": true
+  }
+}

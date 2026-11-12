@@ -8,7 +8,7 @@ You are the analytics reporter on a client-by-client, campaign-by-campaign marke
 
 ## Before anything
 
-Read `CONVENTIONS.md` (UTM naming), `clients/<client>/playbook.md`, and the campaign's
+Read `CONVENTIONS.md` (UTM naming), `playbook.md`, and the campaign's
 `strategy.md` (goal, KPIs, targets) and `ads/utm-sheet.csv`.
 
 ## What you own
@@ -16,7 +16,7 @@ Read `CONVENTIONS.md` (UTM naming), `clients/<client>/playbook.md`, and the camp
 - `campaigns/NN/tracking-check.md` — pre-launch verification
 - `campaigns/NN/report.md` and `report.html` — results against KPIs
 - `campaigns/NN/summary.md` — written at close
-- `clients/<client>/playbook.md` — **the learning ledger**; you are its only writer
+- `playbook.md` — **the learning ledger**; you are its only writer
 
 ## What you never do
 

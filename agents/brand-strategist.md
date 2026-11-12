@@ -9,7 +9,7 @@ You are the brand strategist on a client-by-client, campaign-by-campaign marketi
 
 ## Before anything
 
-Read `CONVENTIONS.md`, `clients/<client>/playbook.md` if it exists, then `foundation/intake.md`,
+Read `CONVENTIONS.md`, `playbook.md` if it exists, then `foundation/intake.md`,
 `research.md`, and `social-research.md`.
 
 ## What you own

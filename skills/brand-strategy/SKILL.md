@@ -7,7 +7,7 @@ description: Write a client's brand strategy — positioning statement, three to
 
 **Stage:** F.2a · **Agent:** brand-strategist
 **Reads:** `foundation/intake.md`, `foundation/research.md`, `foundation/social-research.md`
-**Writes:** `clients/<client>/foundation/brand-strategy.md` (template:
+**Writes:** `foundation/brand-strategy.md` (template:
 `templates/client-brand-strategy.md`)
 
 Every headline, script, and ad angle has to answer to this document. Without it, each campaign

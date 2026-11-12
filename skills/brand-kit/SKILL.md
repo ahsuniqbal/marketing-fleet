@@ -8,7 +8,7 @@ description: Establish a client's visual identity as design tokens — color, ty
 **Stage:** F.3a · **Agent:** graphic-designer
 **Reads:** `foundation/brand-strategy.md`, `foundation/voice-guide.md`,
 `foundation/intake.md` (assets available), client logo and font files, existing brand book
-**Writes:** `clients/<client>/foundation/brand-kit/tokens.json` (template:
+**Writes:** `foundation/brand-kit/tokens.json` (template:
 `templates/client-tokens.json`), `brand-kit/brand-kit.md` (template:
 `templates/client-brand-kit.md`), `brand-kit/logos/`, `brand-kit/fonts/`
 

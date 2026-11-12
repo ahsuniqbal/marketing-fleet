@@ -42,7 +42,7 @@ reason a team runs out of time at C.4.
 5. **Paid rows.** Paid placements get rows too, dated at flight start, `notes: paid`.
 6. **Validate.** Every `date` falls inside the flight; every `platform` is in scope; every ID is
    unique per format and follows the naming rule. Open the CSV with a parser, not by eye.
-7. **Optional view.** If the workspace uses Notion (CONVENTIONS "Optional tools"), sync the CSV
+7. **Optional view.** If the client repo uses Notion (CONVENTIONS "Optional tools"), sync the CSV
    into a Notion database for the client. The CSV stays authoritative; edits made in Notion are
    copied back to the CSV by hand, never the reverse by default.
 

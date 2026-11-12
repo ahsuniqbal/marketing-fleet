@@ -14,13 +14,28 @@ stages, the nine human gates, the agent roster, the skill index, and the tool st
 browser straight from the repo; it is a single self-contained file with no build step. It is a
 visual reference generated from this README — update both together.
 
-## Install
+## One client, one repository
+
+Every client gets its own git repository, and the plugin is installed **in that repository**
+(project scope). There is no agency-wide workspace holding several clients: a client's
+foundation, campaigns, studio, playbook, keys, and conventions all live in its own repo, so access,
+history, and LFS storage stay per client, and handing a client their repo is one `git clone`.
+
+## Install — once per client repo
 
 ```bash
+mkdir acme-marketing && cd acme-marketing && git init
+claude plugin marketplace add ahsuniqbal/marketing-fleet
+claude plugin install marketing-fleet@marketing-fleet --scope project
 claude
-/plugin marketplace add ahsuniqbal/marketing-fleet
-/plugin install marketing-fleet@marketing-fleet
+/onboard Acme
 ```
+
+`--scope project` writes the plugin into the repo's `.claude/settings.json`, so it is committed
+with the repo. `/onboard` also merges in
+[templates/client-repo-settings.json](templates/client-repo-settings.json) if it is missing.
+Anyone who clones the client repo and trusts the folder is prompted to install marketing-fleet —
+nothing to set up by hand.
 
 Installing copies the plugin into `~/.claude/plugins/cache/` at the version in `plugin.json`. To
 pick up a new release:
@@ -70,17 +85,20 @@ launch checklist; a human imports, reviews, and publishes.
 
 ## Setup
 
-1. Copy [CONVENTIONS.md](CONVENTIONS.md) to the root of your agency workspace and fill it in
-   there — the installed plugin lives in Claude Code's cache and is overwritten on update. Agents
-   read the workspace copy before producing anything; any field left `TBD` becomes a question,
-   not a guess. `/onboard` copies it for you if it is missing.
-2. **API keys.** Copy [.env.example](.env.example) from this repo to the root of your own
-   agency workspace as `.env`, and fill in the keys you have. Keys go in the workspace, never
-   in the plugin. `templates/workspace.gitignore` already ignores `.env`, so keys are never
-   committed. All keys are optional; a stage that needs a missing key stops and asks.
+1. **Conventions.** Copy [CONVENTIONS.md](CONVENTIONS.md) once to a private place outside any
+   client repo, fill in the agency sections, and export its path:
+   `export MARKETING_FLEET_CONVENTIONS=~/agency/CONVENTIONS.md`. `/onboard` copies that master
+   into each new client repo and fills the **Client** table (name and slug); without the
+   variable it copies the plugin's blank one. Agents read the client repo's copy before producing
+   anything; any field left `TBD` becomes a question, not a guess. Never edit the plugin's copy —
+   it lives in Claude Code's cache and is overwritten on update.
+2. **API keys.** Copy [.env.example](.env.example) from this repo to the root of each client
+   repo as `.env`, and fill in the keys you have. Keys go in the client repo, never in the
+   plugin — so each client can use its own Apify, ElevenLabs, or GA4 credentials.
+   `templates/client-repo.gitignore` already ignores `.env`, so keys are never committed. All keys are optional; a stage that needs a missing key stops and asks.
 
    ```bash
-   cp /path/to/marketing-fleet/.env.example /path/to/your-workspace/.env
+   cp /path/to/marketing-fleet/.env.example /path/to/client-repo/.env
    ```
 
    | Key | Get it at | Used by |
@@ -94,7 +112,7 @@ launch checklist; a human imports, reviews, and publishes.
    | `GOOGLE_PROJECT_ID` | the same Google Cloud project | as above |
 
    Claude Code does not read `.env` on its own, and the MCP servers take their keys from the
-   shell environment. Load it before starting Claude, from the workspace root:
+   shell environment. Load it before starting Claude, from the client repo root:
 
    ```bash
    set -a; source .env; set +a; claude
@@ -117,10 +135,10 @@ launch checklist; a human imports, reviews, and publishes.
    | Git LFS | keeps re-rendered images, video, and audio out of git history | `brew install git-lfs && git lfs install` |
 
 4. **Git LFS for media.** Every review run re-renders PNGs and MP4s; committed as plain files,
-   each version stays in history and a workspace reaches hundreds of MB in one campaign.
-   [templates/workspace.gitattributes](templates/workspace.gitattributes) tracks `*.png`,
+   each version stays in history and a repo reaches hundreds of MB in one campaign.
+   [templates/client-repo.gitattributes](templates/client-repo.gitattributes) tracks `*.png`,
    `*.jpg`, `*.mp4`, `*.mov`, `*.mp3`, `*.wav`, and `*.aiff` with LFS. `/onboard` copies it to the
-   workspace as `.gitattributes` if missing, next to the `.gitignore` rules. Run
+   client repo as `.gitattributes` if missing, next to the `.gitignore` rules. Run
    `git lfs install` once per machine before the first media commit.
 
 The MCP servers are declared in [.mcp.json](.mcp.json). The browser server is named
@@ -131,10 +149,14 @@ that only matters for the stage that uses it.
 ## The document spine
 
 Agents have no memory between runs. Everything lives in files. Every stage reads the previous
-document and writes the next. One workspace holds many clients.
+document and writes the next. One repository holds one client; every path below is relative to
+its root.
 
 ```
-clients/<client>/
+<client-repo>/
+  CONVENTIONS.md         agency defaults + this client's name and slug
+  .env                   this client's API keys (gitignored)
+  .claude/settings.json  pins the marketing-fleet plugin to this repo
   foundation/
     intake.md            goals, audience, budget, constraints, do-nots
     research.md          market, competitors, personas, keywords
@@ -292,6 +314,6 @@ Any deliverable change after C.3 goes through `amend-brief` (campaign-strategist
 
 ## Commands
 
-- `/onboard <client>` — run Phase A for a new client
-- `/campaign <client> [campaign]` — run Phase B for the next campaign in the roadmap
-- `/report <client> [campaign]` — run Phase C after the campaign's flight ends
+- `/onboard <client>` — run Phase A in a new client repo
+- `/campaign [campaign]` — run Phase B for the next campaign in the roadmap
+- `/report [campaign]` — run Phase C after the campaign's flight ends
