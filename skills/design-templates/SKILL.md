@@ -49,6 +49,9 @@ All dependencies live in `studio/creatives/package.json`.
    - `TextOnly` — quote/statement post
    - `CarouselSlide` — cover, content, and end-card variants
    - `Story` — 9:16 with safe zones from `CONVENTIONS.md` enforced
+   - `Thumbnail` — 1280×720 YouTube thumbnail: big subject image, ≤4 words, high contrast,
+     bottom-right duration-badge area kept clear; also renders a 1080×1920 cover with text in
+     the centre 1080×1440 (only if YouTube or TikTok is in scope)
    - `Banner` — display sizes, if paid display is in scope
    Each takes props `{ headline, body?, image?, cta?, variant? }` and a `size` from
    `CONVENTIONS.md`. Layout adapts per size; it does not just scale.

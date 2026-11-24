@@ -29,7 +29,8 @@ IDs follow CONVENTIONS naming: `<NN>-<format>-<seq>`.
 
 | ID | Format | Placement / size | Duration | Message | CTA | Owner | Variants | Due |
 |---|---|---|---|---|---|---|---|---|
-| NN-reel-01 | reel | IG/TikTok 1080×1920 | 20s | | | video-producer + copywriter | 2 hooks | |
+| NN-reel-01 | reel | IG/FB Reel + TikTok + YT Short 1080×1920 | 20s | | | video-producer + copywriter | 2 hooks | |
+| NN-video-01 | video | YouTube 1920×1080 + thumbnail 1280×720 | 8 min | | | video-producer + graphic-designer + copywriter | 2 thumbnails | |
 | NN-static-01 | static | IG feed 1080×1350 | — | | | graphic-designer + copywriter | 3 headlines | |
 | NN-search-01 | search ad | Google RSA | — | | | copywriter | 15 headlines / 4 descriptions | |
 
@@ -40,11 +41,13 @@ that is not scheduled or ad-only.
 
 | ID | Fields (keys from `campaign-copy.md`) | Script? |
 |---|---|---|
+| NN-reel-01 | `instagram.caption`, `tiktok.caption`, `youtube.short_title`, `onscreen.*` | yes — short |
+| NN-video-01 | `youtube.title`, `youtube.description` (with chapters), `youtube.tags`, `onscreen.headline` (thumbnail) | yes — long-form |
 
 ## Video mode per deliverable
 
-| ID | Mode (motion / footage / hybrid) | Footage source | Voiceover |
-|---|---|---|---|
+| ID | Mode (motion / footage / hybrid) | Footage source | Voiceover | Platforms (cross-post) | Music source (TikTok-safe?) |
+|---|---|---|---|---|---|
 
 ## Assets supplied by the client
 

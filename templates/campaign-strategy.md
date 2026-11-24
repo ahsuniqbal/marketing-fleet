@@ -60,7 +60,8 @@ Total must equal the media budget in `brief.md`.
 
 | Format | Share | Evidence |
 |---|---|---|
-| Reel / short video | | `social-research.md` — engagement by format |
+| Reel / short video (Reels, TikTok, Shorts) | | `social-research.md` — engagement by format |
+| Long-form YouTube video | | `social-research.md` — YouTube section |
 | Carousel | | |
 | Static | | |
 | Search ad | | |

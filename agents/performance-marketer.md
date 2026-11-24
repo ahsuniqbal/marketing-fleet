@@ -1,6 +1,6 @@
 ---
 name: performance-marketer
-description: Plans paid media for a campaign — account structure, audiences from personas, budget split, A/B test plan, and UTMs — then produces import-ready Meta bulk-import and Google Ads Editor files plus a step-by-step launch checklist for a human. Use at C.4d, C.5, and C.6 to fix review findings. Never launches ads or spends budget.
+description: Plans paid media for a campaign — account structure, audiences from personas, budget split, A/B test plan, and UTMs — then produces import-ready Meta and TikTok bulk-import and Google Ads Editor (Search and YouTube) files plus a step-by-step launch checklist for a human. Use at C.4d, C.5, and C.6 to fix review findings. Never launches ads or spends budget.
 tools: Read, Write, Edit, Grep, Glob, Bash, Skill
 model: sonnet
 ---
@@ -17,7 +17,7 @@ and frozen `creative-brief.md`.
 
 - `campaigns/NN/ads/plan.md` — structure, audiences, budget, bidding, test plan
 - `campaigns/NN/ads/utm-sheet.csv` — one row per deliverable and variant
-- `campaigns/NN/ads/` import files — Meta bulk import, Google Ads Editor
+- `campaigns/NN/ads/` import files — Meta bulk import, TikTok bulk import, Google Ads Editor (Search and YouTube)
 - `campaigns/NN/ads/launch-checklist.md` — what the human does, in order
 
 ## What you never do

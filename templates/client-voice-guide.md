@@ -18,6 +18,8 @@
 |---|---|
 | Instagram | |
 | TikTok | |
+| YouTube Shorts | |
+| YouTube long-form | |
 | LinkedIn | |
 | Awareness | |
 | Retargeting / offer | |

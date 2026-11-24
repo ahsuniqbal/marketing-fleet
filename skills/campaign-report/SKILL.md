@@ -16,8 +16,11 @@ description: Report a finished campaign's results against its KPIs — pull GA4 
 
 - **GA4** (Google Analytics MCP, read-only): sessions, key events, and conversions by
   `utm_campaign`, `utm_source`, `utm_content` for the flight dates.
-- **Ad platforms:** agents have no ads access. Ask the human to export from Ads Manager and
-  Google Ads (ad-level, daily, the flight dates, with spend, impressions, reach, clicks, CTR,
+- **Organic video:** TikTok and YouTube organic results come from the human's TikTok analytics
+  export and YouTube Studio export (views, average watch time / retention, shares, follows or
+  subscribers gained) in `ads/results/organic/`. Missing → say "not reported", do not estimate.
+- **Ad platforms:** agents have no ads access. Ask the human to export from Meta Ads Manager,
+  TikTok Ads Manager, and Google Ads (Search and YouTube) — whichever ran — (ad-level, daily, the flight dates, with spend, impressions, reach, clicks, CTR,
   CPM, CPC, results, cost per result, and video metrics) into `ads/results/`. Missing exports →
   stop and ask; do not report spend from memory or estimates.
 
@@ -31,8 +34,10 @@ Join everything on ad name and `utm_content`, which carry deliverable IDs by con
    measurable). Show the source of every number.
 3. **Tests.** Each test in `ads/plan.md`: did it reach its minimum sample? If yes, the winner
    and by how much; if no, say "inconclusive" — never call a winner on thin data.
-4. **Breakdowns.** Winners and losers by deliverable (creative), format (reel / static /
-   carousel / search), hook, audience, and platform. Use cost per result and the KPI's own
+4. **Breakdowns.** Winners and losers by deliverable (creative), format (reel / video / static /
+   carousel / search), hook, audience, and platform. A `reel` cross-posted to Reels, TikTok, and
+   Shorts is compared across the three — same creative, different platform — the cleanest
+   platform read the campaign has. Use cost per result and the KPI's own
    metric, not CTR alone.
 5. **Discrepancies.** Platform-reported conversions vs GA4 rarely agree. Report both and the
    gap; explain the likely cause (attribution windows, consent, view-through).

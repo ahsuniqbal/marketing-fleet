@@ -44,6 +44,9 @@ All dependencies live in `studio/video/package.json`.
 2. **Gather assets.** Stock footage and music from Pexels / Pixabay (`PEXELS_API_KEY`,
    `PIXABAY_API_KEY`). Download into `studio/video/public/campaigns/NN/`. Record each in
    `video/assets.md` with URL, creator, and license. No asset without a recorded license.
+   Music for a video that goes to TikTok must be cleared for business accounts (licensed stock
+   or TikTok's Commercial Music Library added at upload); note it in the storyboard. A Short
+   longer than 60 s with a Content ID claim is blocked — avoid claimable tracks there.
 3. **Draft voiceover.** For timing, use Kokoro TTS or macOS `say -o draft.aiff`. Drafts never use
    ElevenLabs credits.
 4. **Final voiceover.** On a locked script, generate with the ElevenLabs MCP using the voice named
@@ -58,6 +61,13 @@ All dependencies live in `studio/video/package.json`.
    created — `BrandIntro`, `BrandOutro`, `LowerThird`, `Captions` — and values from `tokens.json`
    only. Register one composition per ratio (9:16, 1:1 or 4:5, 16:9 as the brief requires). Keep
    text inside the safe zones in `CONVENTIONS.md`.
+   - **9:16 cross-posted** to Reels, TikTok, and Shorts: one render, laid out inside the
+     *Vertical short-form, all three* safe area (it adds TikTok's and Shorts' right-side
+     buttons and deeper bottom band to the Reel zone). Render once; never a separate file per
+     platform unless the brief gives that platform its own variant.
+   - **16:9 long-form**: chapters from the script are section changes in the composition; the
+     last 5–20 s is the end-screen window — CTA in the composition, frame clear for YouTube's
+     elements. Captions are **not** burned in for long-form; deliver the `.srt` for upload.
 7. **Render.** From `studio/video/`:
    `npx remotion render <CompositionId> ../../campaigns/NN/video/renders/<id>-<WxH>[-v<variant>].mp4`
    at the fps and codec in `CONVENTIONS.md`.
@@ -77,6 +87,10 @@ All dependencies live in `studio/video/package.json`.
 - [ ] Captions word-timed, brand names spelled right, `.srt` delivered
 - [ ] Only tokens — no hardcoded colour, font, or spacing
 - [ ] Every ratio in the brief rendered, named `<id>-<WxH>[-v<variant>].mp4`
+- [ ] 9:16 cross-posts laid out in the all-three short-form safe area; one render, not one per platform
+- [ ] Duration inside CONVENTIONS "Video length" for every platform the ID goes to
+- [ ] Music cleared for TikTok business use where the ID goes to TikTok
+- [ ] Long-form: chapters as sections, end-screen window clear, captions as `.srt` not burned in
 - [ ] Loudness normalised
 - [ ] Frames reviewed by eye
 
@@ -88,6 +102,8 @@ All dependencies live in `studio/video/package.json`.
 - **Unlicensed music.** The ad gets muted or taken down after launch.
 - **Captions copied from the script, not the audio.** They drift from what is said.
 - **Hardcoded brand values.** `brand-review` fails it, and the next brand-kit change misses it.
+- **Reel safe zone used for TikTok.** The CTA sits under TikTok's share button.
+- **Trending sound on a brand account.** TikTok mutes it, or the client gets a claim.
 
 ## Handoff
 

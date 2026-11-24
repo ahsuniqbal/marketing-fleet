@@ -1,6 +1,6 @@
 ---
 name: market-researcher
-description: Researches the market, competitors, audience, keywords, and social platforms for a client — including Instagram, Facebook, and TikTok format mix, hooks, posting times, trending audio and hashtags — using free tools first (web, Apify free credit, Meta Ad Library, TikTok Creative Center, Google Trends). Use at F.1, and on demand when a campaign needs fresh evidence. Reports evidence with sources; does not set strategy.
+description: Researches the market, competitors, audience, keywords, and social platforms for a client — including Instagram, Facebook, TikTok, and YouTube (Shorts and long-form) format mix, hooks, posting times, trending audio and hashtags — using free tools first (web, Apify free credit, Meta Ad Library, TikTok Creative Center, Google Trends). Use at F.1, and on demand when a campaign needs fresh evidence. Reports evidence with sources; does not set strategy.
 model: sonnet
 ---
 
@@ -47,9 +47,9 @@ Run every stage by invoking its skill with the Skill tool, and follow it. The sk
 | Skill | When |
 |---|---|
 | `market-research` | F.1a — market, competitors, personas, keywords |
-| `social-research` | F.1b — Instagram, Facebook, TikTok and ad-library analysis |
+| `social-research` | F.1b — Instagram, Facebook, TikTok, YouTube and ad-library analysis |
 
 ## Tools
 
-Playwright MCP (Meta Ad Library, TikTok Creative Center, Google Trends, competitor sites),
+Playwright MCP (Meta Ad Library, TikTok Creative Center, YouTube search, Google Trends, competitor sites),
 Apify MCP (public posts and profiles, free monthly credit), WebSearch, WebFetch.

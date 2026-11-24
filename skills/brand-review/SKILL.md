@@ -34,7 +34,8 @@ You never change a deliverable. You find, evidence, and assign. The owner fixes 
 | **Product read** | Looking at the render, a stranger can tell what the product is. No silhouette, pack, or prop that reads as another category — e.g. a bottle that reads as wine or beer, which also invites alcohol-policy review on ad platforms. Log it as `major` on paid creative |
 | **Product in use** | Paid creative whose message depends on the result ("a hot latte at home") shows the product in use or the finished result — the drink in a cup, the meal on a plate — not the pack alone |
 | **Spelling** | Copy, on-image text, captions, `.srt`, brand and product names |
-| **Specs** | Sizes and ratios per `CONVENTIONS.md`; video duration matches the brief; text inside safe zones |
+| **Specs** | Sizes and ratios per `CONVENTIONS.md`; video duration matches the brief and every target platform's maximum; text inside safe zones — for a 9:16 cross-posted to TikTok or Shorts, the combined short-form zone (right-side buttons included); long-form YouTube has chapters in the description and a clear end-screen window; thumbnails readable at 168×94 |
+| **Music** | Every video going to TikTok uses commercial-safe music; Shorts over 60 s carry no claimable track |
 | **Copy limits** | `node ${CLAUDE_SKILL_DIR}/../write-copy/scripts/check-copy-limits.mjs <campaign>/copy` — the `write-copy` skill folder next to this one |
 | **Licenses** | Every stock asset in `video/assets.md` or `design/` notes has a source and license; attribution present where required |
 | **Ads files** | Every row Paused; asset names exist; UTMs match `utm-sheet.csv` |

@@ -26,7 +26,9 @@ change goes through `amend-brief`. No exceptions, no "small tweaks" in chat.
    organic slot. Nothing appears here that is neither scheduled nor in the ads plan.
 2. **Fill every column.**
    - **Placement / size** — from CONVENTIONS "Creative sizes"; list every ratio to render
-   - **Duration** — for video, in seconds; must suit the placement
+   - **Duration** — for video, in seconds; must suit the placement and sit inside CONVENTIONS
+     "Video length". A `reel` cross-posted to all three short-form platforms uses the shortest
+     platform maximum among them
    - **Message** — one line, from the message hierarchy
    - **CTA** — exact wording, or the copy field that will carry it
    - **Owner** — the producing agents; copy owner always listed for anything with words
@@ -38,11 +40,17 @@ change goes through `amend-brief`. No exceptions, no "small tweaks" in chat.
 4. **Copy needs.** Per ID, the exact field keys from `templates/campaign-copy.md` the copywriter
    must deliver, and whether a script is needed.
 5. **Video mode.** Per video ID: motion, footage, or hybrid; footage source and arrival date;
-   voiceover yes/no. Footage that has not arrived blocks that ID — say so.
+   voiceover yes/no; which platforms it cross-posts to; and where the music comes from. A video
+   going to TikTok from a business account needs Commercial Music Library or licensed stock
+   music — not a trending sound. Footage that has not arrived blocks that ID — say so.
+   - **Long-form YouTube** (`video`) is a bigger unit of work: script, edit, a thumbnail (owner
+     graphic-designer, 2 variants for YouTube's thumbnail test), and copy for title, description
+     with chapters, and tags. Budget its due date accordingly — usually footage or hybrid mode.
 6. **Visual direction.** Name the existing templates to use. A new template is allowed only with a
    reason; it is built inside `produce-creatives` and goes in the playbook at close.
 7. **Ad-account export templates.** If the ads plan has paid placements, check for
-   `ads/templates/meta-export.csv` and `ads/templates/google-editor-export.csv` (`ads-export`
+   `ads/templates/meta-export.csv`, `ads/templates/tiktok-template.*`, and
+   `ads/templates/google-editor-export.csv` — for the paid platforms in scope (`ads-export`
    cannot build import files without them). If absent, add a client/user ask to the brief's open
    items with a due date before C.5, so it is not discovered at the approval pack.
 8. **Freeze.** Set `Frozen: <date>`, add an empty Changelog, get approval, and tell all four C.4
@@ -56,7 +64,8 @@ change goes through `amend-brief`. No exceptions, no "small tweaks" in chat.
 - [ ] Message hierarchy has one primary message
 - [ ] All proof cleared against the claims policy
 - [ ] Copy field keys listed per deliverable
-- [ ] Video mode and footage status listed per video deliverable
+- [ ] Video mode, footage status, cross-post platforms, and music source listed per video deliverable
+- [ ] Every long-form `video` has a thumbnail row owner and title/description/tags copy needs
 - [ ] Templates named; any new template justified
 - [ ] Ad-account export templates present, or requested with a due date before C.5
 - [ ] `Frozen:` date set and Changelog section present

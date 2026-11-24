@@ -53,6 +53,22 @@ Then restart Claude Code — the update does not apply to a running session.
 2. Commit and push.
 3. `claude plugin tag .` — tags `marketing-fleet--v<version>` and checks the manifests agree.
 
+## Platforms
+
+| Platform | Organic | Paid | How it is produced |
+|---|---|---|---|
+| Instagram | feed, carousel, story, Reel | Meta Ads Manager | static templates; Reels from the shared vertical video |
+| Facebook | feed, story, Reel | Meta Ads Manager | as Instagram |
+| TikTok | video, photo carousel | TikTok Ads Manager (incl. Spark Ads) | the shared vertical video, TikTok caption, commercial-safe music |
+| YouTube Shorts | Short | Google Ads (Demand Gen) | the shared vertical video, Short title |
+| YouTube long-form | video + thumbnail | Google Ads (Demand Gen / video) | long-form script with chapters, 16:9 edit, thumbnail, title/description/tags |
+| Google Search, LinkedIn, X | as configured | as configured | |
+
+One vertical short-form video is one `reel` deliverable that cross-posts to Reels, TikTok, and
+Shorts — one script, one render laid out in a safe area that clears all three platforms' UI,
+and a native caption per platform. Long-form YouTube is a separate `video` deliverable. Each
+client's `CONVENTIONS.md` lists which platforms are in scope; agents plan nothing outside it.
+
 ## Tool stack — free first
 
 Every default in this fleet is free or free-tier. Paid tools are optional and bring-your-own-key.
@@ -60,15 +76,15 @@ Every default in this fleet is free or free-tier. Paid tools are optional and br
 | Need | Default (free) | Optional (your own account) |
 |---|---|---|
 | Web and competitor research | WebSearch / WebFetch, Playwright MCP | — |
-| Social data (Instagram, Facebook, TikTok) | Apify MCP — free monthly credit | Paid Apify plan |
-| Public ad research | Meta Ad Library, TikTok Creative Center, Google Trends via Playwright | — |
+| Social data (Instagram, Facebook, TikTok, YouTube) | Apify MCP — free monthly credit | Paid Apify plan |
+| Public ad research | Meta Ad Library, TikTok Creative Center, YouTube search, Google Trends via Playwright | — |
 | Keywords | Google Trends, autocomplete, competitor pages | DataForSEO / Semrush / Ahrefs MCP |
 | Static creatives | React/HTML templates rendered by Playwright at 2x/3x | Figma MCP, Canva MCP |
 | Stock imagery and footage | Pexels / Pixabay / Unsplash APIs (free keys) | — |
 | AI images / b-roll | — | fal.ai / Replicate MCP (pay per use) |
 | Video | Remotion, ffmpeg, whisper.cpp, MediaPipe | — |
 | Voiceover | ElevenLabs MCP (free tier, ~10k chars/month), Kokoro TTS fallback | Paid ElevenLabs plan |
-| Analytics | Google Analytics MCP, Ads Manager CSV exports | Ads platform MCPs |
+| Analytics | Google Analytics MCP, Meta / TikTok / Google Ads exports, YouTube Studio and TikTok analytics exports | Ads platform MCPs |
 | Content calendar | `calendar.csv` in the spine | Notion / Google Sheets sync |
 
 **Ads are never launched by an agent.** `performance-marketer` produces import-ready files and a
@@ -80,6 +96,8 @@ launch checklist; a human imports, reviews, and publishes.
   Remotion company license. See remotion.dev/license.
 - **ElevenLabs** free-tier output may not carry a commercial license. Check the current terms, or
   use a paid plan or the Kokoro fallback (Apache 2.0) for client work.
+- **Music on TikTok.** Business accounts may only use TikTok's Commercial Music Library or
+  properly licensed stock; trending sounds are for personal accounts. `brand-review` checks it.
 - **Stock assets** follow each provider's license. `brand-reviewer` checks attribution notes.
 - **Scraping** uses public data only. You are responsible for each platform's terms.
 
@@ -103,7 +121,7 @@ launch checklist; a human imports, reviews, and publishes.
 
    | Key | Get it at | Used by |
    |---|---|---|
-   | `APIFY_TOKEN` | apify.com (free account, monthly credit) | `social-research` — public Instagram, Facebook, TikTok posts |
+   | `APIFY_TOKEN` | apify.com (free account, monthly credit) | `social-research` — public Instagram, Facebook, TikTok, YouTube posts |
    | `ELEVENLABS_API_KEY` | elevenlabs.io (free tier, ~10k chars/month) | `produce-video` — final voiceover on locked scripts |
    | `PEXELS_API_KEY` | pexels.com/api | `produce-creatives`, `produce-video` — stock images and footage |
    | `PIXABAY_API_KEY` | pixabay.com/api/docs | `produce-creatives`, `produce-video` — stock images, footage, music |
@@ -185,9 +203,10 @@ its root.
       video/             storyboard.md, assets.md, footage-log.md, edl.json, transcripts/,
                          reframe/, renders/; raw/, proxies/, frames/ (gitignored)
       ads/               plan.md, utm-sheet.csv, asset-map.md, launch-checklist.md,
-                         meta-bulk-import.csv, google-ads-editor.csv,
+                         meta-bulk-import.csv, tiktok-bulk-import.*, google-ads-editor.csv,
                          templates/ (headers exported from your own ad accounts),
-                         results/ (exports you drop in after the flight)
+                         results/ (exports you drop in after the flight; organic/ for
+                         TikTok analytics and YouTube Studio)
       review-log.md      brand review runs — open → fixed → verified / reopened
       review-evidence/   run-N/ screenshots and extracted frames per review run
       tracking-check.md  pre-launch tracking verification

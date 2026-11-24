@@ -49,6 +49,11 @@ All dependencies live in `studio/video/package.json`.
      tokens, inside the safe zones in `CONVENTIONS.md`
    - `Template` — a sequence wrapper (intro → content slot → outro) that `produce-video` and
      `edit-footage` compose into
+   - `SafeZoneGuide` — a preview-only overlay (never rendered into output) that draws the
+     CONVENTIONS safe areas per platform: Reel, TikTok, YouTube Short, and the combined
+     *all three* zone for 9:16; YouTube end-screen area for 16:9
+   - `EndScreen` — 16:9, 5–20 s, CTA and brand on one side, the rest of the frame left clear for
+     YouTube's end-screen elements
 4. **Transcription.** Install whisper.cpp with `@remotion/install-whisper-cpp` and download a
    model (`medium.en` for English; a multilingual model if `CONVENTIONS.md` lists other
    languages). Add a script `scripts/transcribe.ts` that outputs word-level JSON for `Captions`.
@@ -68,7 +73,9 @@ All dependencies live in `studio/video/package.json`.
 - [ ] Every install and cache is inside `studio/video/`; nothing at the client root
 - [ ] Brand fonts load in render, not just in preview
 - [ ] Intro, outro, lower-third, captions, template — in all three ratios
-- [ ] Captions respect safe zones
+- [ ] Captions respect safe zones — including TikTok's and Shorts' right-side buttons
+- [ ] `SafeZoneGuide` covers Reel, TikTok, Short, and combined 9:16 zones; never in a render
+- [ ] `EndScreen` built for 16:9 long-form
 - [ ] whisper.cpp installed, transcribe script produces word-level JSON
 - [ ] Voices shortlisted, no ElevenLabs credits spent
 - [ ] Sample renders produced

@@ -24,12 +24,28 @@ const DEFAULT_LIMITS = {
   "linkedin.headline": { recommended: 70, hard: 200 },
   "instagram.caption": { recommended: 125, hard: 2200 },
   "instagram.hashtags": { recommended: 5, hard: 30 }, // counted inside instagram.caption
-  "tiktok.caption": { recommended: 100, hard: 2200 },
+  "tiktok.caption": { recommended: 100, hard: 4000 },
+  "tiktok.hashtags": { recommended: 5 }, // counted inside tiktok.caption
+  "tiktok.ad_text": { hard: 100 },
   "youtube.title": { recommended: 60, hard: 100 },
+  "youtube.short_title": { recommended: 40, hard: 100 },
+  "youtube.description": { recommended: 150, hard: 5000 },
+  "youtube.hashtags": { recommended: 3, hard: 60 }, // counted inside youtube.description
+  "youtube.tags": { hard: 500 }, // comma-separated; YouTube counts the whole list
+  "google.video_headline": { hard: 40 },
+  "google.video_long_headline": { hard: 90 },
+  "google.video_description": { hard: 90 },
   "x.post": { hard: 280 },
   "email.subject": { recommended: 45 },
 };
 const UNCHECKED_PREFIXES = ["onscreen."];
+// Text fields whose hashtags are also counted, and the limit key that counts them.
+const HASHTAG_FIELDS = {
+  "instagram.caption": "instagram.hashtags",
+  "tiktok.caption": "tiktok.hashtags",
+  "youtube.description": "youtube.hashtags",
+};
+const COUNT_ONLY_FIELDS = new Set(Object.values(HASHTAG_FIELDS));
 
 function loadLimits() {
   const limits = structuredClone(DEFAULT_LIMITS);
@@ -91,6 +107,10 @@ function check(row, limits, findings) {
 
   if (UNCHECKED_PREFIXES.some((p) => row.field.startsWith(p))) return;
   const limit = limits[row.field];
+  if (COUNT_ONLY_FIELDS.has(row.field)) {
+    push("warn", "hashtags are counted inside the caption/description field", "-", "-");
+    return;
+  }
   if (!limit) {
     push("warn", "unknown field key", "-", "see campaign-copy.md");
     return;
@@ -104,8 +124,9 @@ function check(row, limits, findings) {
   else if (limit.recommended !== undefined && n > limit.recommended)
     push("warn", "chars > recommended", n, limit.recommended);
 
-  if (row.field === "instagram.caption") {
-    const tagLimit = limits["instagram.hashtags"] ?? {};
+  const tagKey = HASHTAG_FIELDS[row.field];
+  if (tagKey) {
+    const tagLimit = limits[tagKey] ?? {};
     const tags = hashtags(row.text);
     if (tagLimit.hard !== undefined && tags > tagLimit.hard) push("error", "hashtags > hard", tags, tagLimit.hard);
     else if (tagLimit.recommended !== undefined && tags > tagLimit.recommended)

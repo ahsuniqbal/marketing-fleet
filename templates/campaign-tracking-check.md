@@ -22,8 +22,8 @@ Read-only. Not checked is not pass.
 
 ## Pixels per landing page
 
-| Page | Meta Pixel | Google tag | Other | Loaded before consent? |
-|---|---|---|---|---|
+| Page | Meta Pixel | Google tag | TikTok Pixel | Other | Loaded before consent? |
+|---|---|---|---|---|---|
 
 ## Blockers
 

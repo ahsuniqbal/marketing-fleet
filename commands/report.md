@@ -14,7 +14,7 @@ Run from the root of the client's own repository.
 
 1. Confirm the flight has ended, or the user explicitly wants an interim report. An interim report
    is labeled interim and does **not** run C.10.
-2. Check `campaigns/NN/ads/results/` for the Ads Manager / Google Ads exports. If missing, tell
+2. Check `campaigns/NN/ads/results/` for the Meta / TikTok Ads Manager and Google Ads exports, and `ads/results/organic/` for TikTok analytics and YouTube Studio exports. If missing, tell
    the user exactly which exports to download (columns, breakdowns, date range, attribution
    setting) and stop.
 

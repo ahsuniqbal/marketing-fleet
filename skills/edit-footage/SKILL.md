@@ -56,13 +56,18 @@ All dependencies live in `studio/video/package.json`.
 8. **Assemble.** In `studio/video`, build `<id>.tsx` that maps the EDL to `<OffthreadVideo>`
    sequences with `startFrom`/`endAt`, plus `BrandIntro`, `BrandOutro`, `LowerThird`, and
    `Captions` from `video-foundation`. Tokens only.
-9. **Reframe.** For 9:16 and 4:5 from 16:9 footage, track the subject with MediaPipe
+9. **Long-form and Shorts from one shoot.** For a long-form YouTube `video`, the EDL follows the
+   script's chapters; mark each entry with its chapter. Shorts cut from it are their own `reel`
+   IDs with their own EDL entries — pick moments that stand alone without the context before
+   them, and reframe them below.
+10. **Reframe.** For 9:16 and 4:5 from 16:9 footage, track the subject with MediaPipe
    (`pip install mediapipe`; face or pose detection on proxy frames), smooth the centre path, and
    write per-frame crop offsets to `video/reframe/<clip>.json`. The composition reads it. Never a
    blind centre crop.
-10. **Captions and render.** Captions from the edited transcript; `npx remotion render` each
-    ratio from `studio/video/`, named `<id>-<WxH>[-v<variant>].mp4`; export `.srt`.
-11. **Self-check.** Extract frames every 2 seconds and look: subject in frame after reframe, no
+11. **Captions and render.** Captions from the edited transcript; `npx remotion render` each
+    ratio from `studio/video/`, named `<id>-<WxH>[-v<variant>].mp4`; export `.srt`. Short-form
+    captions are burned in; long-form YouTube captions are not — the `.srt` is uploaded as a track.
+12. **Self-check.** Extract frames every 2 seconds and look: subject in frame after reframe, no
     jump cuts mid-word, captions inside safe zones, brand elements correct.
 
 ## Checklist

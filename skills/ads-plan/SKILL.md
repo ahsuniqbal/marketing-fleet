@@ -30,6 +30,15 @@ working, not after the brief is closed.
      consolidate — prospecting usually becomes 1–2 ad sets, not one per persona or angle.
    - **3–4 ads per ad set, maximum.** Read angles and hooks from `utm_content`, not from
      separate ad sets.
+   - **TikTok Ads** — campaign → ad group → ad; the same ~50 conversions per ad group per week
+     to exit learning, and TikTok's minimum daily budgets (campaign and ad group — check the
+     current numbers in Ads Manager and write them in the plan). Consider **Spark Ads** for organic
+     TikToks that already perform: the ad runs from the client's post and keeps its engagement;
+     the client generates an authorisation code per post — list it in the launch checklist.
+   - **YouTube** runs through Google Ads: Demand Gen for conversion goals (Shorts, in-feed,
+     in-stream, plus Discover and Gmail), video campaigns for reach/views. Every YouTube ad
+     points to a video **on the client's YouTube channel** (unlisted is fine) — list which
+     renders must be uploaded before import. Skippable in-stream: hook and brand before 5 s.
    - **Optimise for the real business conversion** — the event the primary KPI counts (e.g. a
      `subscription` custom conversion), not a generic Purchase or Lead. If that event does not
      exist yet, list it for `tracking-check` and the launch checklist.
@@ -59,7 +68,9 @@ working, not after the brief is closed.
    - **Hands off a running platform A/B test.** No pausing ads, budget shifts, or edits in the
      test's ad sets until its end date. CTR pauses and reserve moves apply after, or only
      outside the test.
-6. **UTMs.** One row per ad per link in `utm-sheet.csv` using the naming in `CONVENTIONS.md`.
+6. **UTMs.** One row per ad per link in `utm-sheet.csv` using the naming in `CONVENTIONS.md`
+   (`utm_source=tiktok` / `youtube`; YouTube ads through Google Ads use `utm_medium=paid_social`
+   for Demand Gen/video and keep auto-tagging on).
    Every URL resolves to a page that exists — check it.
 7. **Gaps.** Any variant the test plan needs that the creative brief does not contain → raise
    `amend-brief` with `campaign-strategist`. Never ask a producer directly.
@@ -76,6 +87,8 @@ working, not after the brief is closed.
 - [ ] Budget, flight, and platforms match `strategy.md`
 - [ ] Every campaign objective matches a KPI
 - [ ] One audience per ad set; exclusions written
+- [ ] TikTok: minimum budgets noted; Spark Ads codes listed if used
+- [ ] YouTube: campaign type per goal; every video to upload to the channel listed
 - [ ] Each ad set's weekly optimisation events shown (~50 target); prospecting consolidated if not
 - [ ] ≤4 ads per ad set; angles read from `utm_content`
 - [ ] Optimisation event is the real business conversion, not a generic Purchase

@@ -31,8 +31,9 @@ they cost a message to the client's developer.
    reports via the MCP for the visit with the expected `utm_campaign` and `utm_source`. Allow for
    delay; record what was and was not seen.
 5. **Pixels.** On each distinct landing page, check with Playwright for the Meta Pixel
-   (`connect.facebook.net` / `fbq`), Google tag (`googletagmanager.com` / `gtag`), and any other
-   platform the plan uses — in network requests, not only in page source. Missing pixel on a paid
+   (`connect.facebook.net` / `fbq`), Google tag (`googletagmanager.com` / `gtag` — this also
+   carries YouTube ads conversions through Google Ads), the TikTok Pixel
+   (`analytics.tiktok.com` / `ttq`) when TikTok is paid, and any other platform the plan uses — in network requests, not only in page source. Missing pixel on a paid
    platform's landing page is a blocker.
 6. **Consent.** Note whether a consent banner blocks tags before consent, which changes what
    numbers mean.

@@ -35,6 +35,9 @@ All dependencies live in `studio/creatives/package.json`.
 
 1. **List the work.** Every static ID in the creative brief owned by graphic-designer, with all
    its sizes and variants. One ID × sizes × variants = the render count. Say it up front.
+   Include the stills that belong to video IDs: a **YouTube thumbnail** (1280×720) for every
+   long-form `video`, and a **cover** (1080×1920) for any `reel` the brief gives one. They are
+   named with the video's ID — `03-video-01-1280x720-v1.png` — and use the `Thumbnail` template.
 2. **Pick templates.** Use the template named in the brief (`SingleImage`, `TextOnly`,
    `CarouselSlide`, `Story`, `Banner`, or any added since). If a new layout is truly needed, build
    it as a new component in `studio/creatives/src/templates/` following `design-templates`
@@ -76,6 +79,17 @@ All dependencies live in `studio/creatives/package.json`.
 7. **Hand over.** Fill `asset_ref` in `calendar.csv`; tell performance-marketer which IDs are
    rendered.
 
+### Thumbnails and covers
+
+- **YouTube thumbnail:** one idea, ≤4 words of text (from `onscreen.headline` in the video's
+  copy file), a face or the product large, high contrast. Check it at 168×94 — the size it is
+  seen at in search — and keep text out of the bottom-right duration badge. Two variants by
+  default, for YouTube's thumbnail test.
+- **Cover (TikTok / Short frame):** text inside the centre 1080×1440, because the profile grid
+  crops to 3:4.
+- If `studio/creatives` has no `Thumbnail` template yet, build it once there (per
+  `design-templates`) and flag it for the playbook.
+
 ## Checklist
 
 - [ ] Every static ID × size × variant rendered
@@ -84,6 +98,7 @@ All dependencies live in `studio/creatives/package.json`.
 - [ ] On-screen text matches `copy/<id>.md` exactly
 - [ ] Every stock asset recorded with provider, license, and attribution
 - [ ] Safe zones respected for 9:16
+- [ ] Every long-form `video` has its thumbnail variants; checked at 168×94; badge area clear
 - [ ] Text contrast readable over imagery
 - [ ] Rendered at scale 2 (3 for hero), names per CONVENTIONS
 - [ ] Contact sheet built

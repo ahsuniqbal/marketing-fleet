@@ -446,6 +446,7 @@
       <a href="#phase-c">Phase C</a>
       <a href="#agents">Agents</a>
       <a href="#skills">Skill index</a>
+      <a href="#platforms">Platforms</a>
       <a href="#tools">Tool stack</a>
       <a href="#install">Install</a>
     </nav>
@@ -668,7 +669,7 @@ flowchart TD
             <div class="stage-agent">market-researcher</div>
             <div class="stage-body">
               <div class="stage-skills"><span class="skill">social-research</span></div>
-              <div class="stage-out">Instagram, Facebook, TikTok via Apify free credit (estimated and capped before every run), plus Meta Ad Library, TikTok Creative Center, and Google Trends via Playwright. Format mix, engagement by format, hooks, posting times, dated trends, gaps. Raw JSON saved first.</div>
+              <div class="stage-out">Instagram, Facebook, TikTok, YouTube (Shorts and long-form) via Apify free credit (estimated and capped before every run), plus Meta Ad Library, TikTok Creative Center, YouTube search, and Google Trends via Playwright. Format mix, engagement and views by format, hooks, posting times, dated trends, gaps. Raw JSON saved first.</div>
             </div>
           </div>
         </div>
@@ -853,7 +854,7 @@ flowchart TD
           <div class="stage-agent">performance-marketer</div>
           <div class="stage-body">
             <div class="stage-skills"><span class="skill">ads-export</span></div>
-            <div class="stage-out">Meta bulk-import and Google Ads Editor files built on headers exported from the client's own accounts — everything <b>paused</b> — plus a step-by-step launch checklist.</div>
+            <div class="stage-out">Meta and TikTok bulk-import and Google Ads Editor (Search and YouTube) files built on headers exported from the client's own accounts — everything <b>paused</b> — plus a step-by-step launch checklist.</div>
           </div>
         </div>
 
@@ -899,7 +900,7 @@ flowchart TD
           <div class="stage-agent">analytics-reporter</div>
           <div class="stage-body">
             <div class="stage-skills"><span class="skill">campaign-report</span></div>
-            <div class="stage-out">GA4 plus the Ads Manager / Google Ads exports in <code>ads/results/</code>. KPIs vs targets; winners and losers by creative, audience, format, hook. Missing data listed, inconclusive tests called inconclusive.</div>
+            <div class="stage-out">GA4 plus the Meta / TikTok Ads Manager and Google Ads exports in <code>ads/results/</code>, and TikTok / YouTube Studio organic exports. KPIs vs targets; winners and losers by creative, audience, format, hook. Missing data listed, inconclusive tests called inconclusive.</div>
           </div>
         </div>
 
@@ -1017,6 +1018,24 @@ flowchart TD
       </div>
     </section>
 
+    <section id="platforms">
+      <h2>Platforms <span class="h2-note">one vertical video cross-posts to Reels, TikTok, and Shorts</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Platform</th><th>Organic</th><th>Paid</th><th>How it is produced</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Instagram</td><td class="io">feed, carousel, story, Reel</td><td class="io">Meta Ads Manager</td><td class="io">static templates; Reels from the shared vertical video</td></tr>
+            <tr><td>Facebook</td><td class="io">feed, story, Reel</td><td class="io">Meta Ads Manager</td><td class="io">as Instagram</td></tr>
+            <tr><td>TikTok</td><td class="io">video, photo carousel</td><td class="io">TikTok Ads Manager (incl. Spark Ads)</td><td class="io">the shared vertical video, TikTok caption, commercial-safe music</td></tr>
+            <tr><td>YouTube Shorts</td><td class="io">Short</td><td class="io">Google Ads (Demand Gen)</td><td class="io">the shared vertical video, Short title</td></tr>
+            <tr><td>YouTube long-form</td><td class="io">video + thumbnail</td><td class="io">Google Ads (Demand Gen / video)</td><td class="io">long-form script with chapters, 16:9 edit, thumbnail, title / description / tags</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section id="tools">
       <h2>Tool stack <span class="h2-note">free first · paid is bring-your-own-key</span></h2>
       <div class="table-wrap">
@@ -1027,14 +1046,14 @@ flowchart TD
           <tbody>
             <tr><td>Web and competitor research</td><td class="io">WebSearch / WebFetch, Playwright MCP</td><td class="io">—</td></tr>
             <tr><td>Social data</td><td class="io">Apify MCP — free monthly credit</td><td class="io">Paid Apify plan</td></tr>
-            <tr><td>Public ad research</td><td class="io">Meta Ad Library, TikTok Creative Center, Google Trends via Playwright</td><td class="io">—</td></tr>
+            <tr><td>Public ad research</td><td class="io">Meta Ad Library, TikTok Creative Center, YouTube search, Google Trends via Playwright</td><td class="io">—</td></tr>
             <tr><td>Keywords</td><td class="io">Google Trends, autocomplete, competitor pages</td><td class="io">DataForSEO / Semrush / Ahrefs MCP</td></tr>
             <tr><td>Static creatives</td><td class="io">React/HTML templates, Playwright at 2x/3x</td><td class="io">Figma MCP, Canva MCP</td></tr>
             <tr><td>Stock imagery and footage</td><td class="io">Pexels / Pixabay / Unsplash APIs</td><td class="io">—</td></tr>
             <tr><td>AI images / b-roll</td><td class="io">—</td><td class="io">fal.ai / Replicate (pay per use)</td></tr>
             <tr><td>Video</td><td class="io">Remotion, ffmpeg, whisper.cpp, MediaPipe</td><td class="io">—</td></tr>
             <tr><td>Voiceover</td><td class="io">ElevenLabs MCP free tier, Kokoro TTS fallback</td><td class="io">Paid ElevenLabs plan</td></tr>
-            <tr><td>Analytics</td><td class="io">Google Analytics MCP, Ads Manager CSV exports</td><td class="io">Ads platform MCPs</td></tr>
+            <tr><td>Analytics</td><td class="io">Google Analytics MCP, Meta / TikTok / Google Ads exports, YouTube Studio exports</td><td class="io">Ads platform MCPs</td></tr>
             <tr><td>Content calendar</td><td class="io"><code>calendar.csv</code> in the spine</td><td class="io">Notion / Google Sheets sync</td></tr>
           </tbody>
         </table>
@@ -1068,7 +1087,7 @@ claude</div>
     </section>
 
     <footer>
-      <span>marketing-fleet v0.2.0 · 10 agents · 27 skills · 29 templates · 3 commands</span>
+      <span>marketing-fleet v0.3.0 · 10 agents · 27 skills · 29 templates · 3 commands</span>
       <span>github.com/ahsuniqbal/marketing-fleet</span>
     </footer>
   </main>

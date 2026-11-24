@@ -33,9 +33,25 @@ is an hour video waits.
 5. **CTA.** VO and on-screen text match the brief's CTA exactly.
 6. **Timing check.** VO word count ÷ 2.5 words per second ≈ VO duration. It must fit the target
    duration with room for the hook beat and end card. Cut words — never ask for a longer video.
-7. **Voice and claims.** Read every line against `voice-guide.md` banned words and the claims
+7. **Cross-posted short-form** (`reel` going to Reels, TikTok, and Shorts). One script serves all
+   three. Keep the CTA platform-neutral on screen ("link in bio" does not work on Shorts — use the
+   brief's CTA wording, and let each caption carry the platform-specific action). If the brief
+   asks for a TikTok-native variant, write it as an alternate hook in the same file.
+8. **Long-form YouTube** (`video`). The structure changes:
+   - **Hook 0–15 s** that states what the viewer gets, then a fast preview — no channel intro
+     before it.
+   - **Sections** that become chapters: each with a title, a start time, and a re-hook line at
+     its start (retention drops at every section change). At least three, first at 0:00, each
+     ≥10 s (CONVENTIONS "Video length").
+   - **One mid-video CTA** at most, after value is delivered; the main CTA at the end.
+   - **End-screen window:** the last 5–20 s carry the CTA with the frame clear for YouTube's
+     end-screen elements.
+   - **Timing check** per section, not only in total. Footage-led long-form may have VO only
+     where the speaker is off camera — mark which lines are VO and which are on-camera.
+   - Hand the chapter list to the copywriter's `youtube.description` row as `0:00 Title` lines.
+9. **Voice and claims.** Read every line against `voice-guide.md` banned words and the claims
    policy. Note pronunciation of brand and product names for the voiceover.
-8. **Lock.** Set `Status: locked` and the date, then tell `video-producer` that the ID is ready
+10. **Lock.** Set `Status: locked` and the date, then tell `video-producer` that the ID is ready
    for voiceover. After lock, changes only through `amend-brief` or a `fix-review` note.
 
 ## Checklist
@@ -47,6 +63,8 @@ is an hour video waits.
 - [ ] On-screen text readable at ~3 words per second
 - [ ] CTA matches the creative brief exactly
 - [ ] Timing check fits the target duration
+- [ ] Cross-posted short-form: on-screen CTA works on every platform it goes to
+- [ ] Long-form: 0–15 s hook, ≥3 chapters with times, end-screen window, per-section timing
 - [ ] No banned words; every claim allowed by the claims policy
 - [ ] Pronunciation notes for brand and product names
 - [ ] `Status: locked` with date; video-producer notified

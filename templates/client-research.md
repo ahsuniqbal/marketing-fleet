@@ -8,8 +8,8 @@ Five bullets: what the market looks like, who wins, what customers care about, w
 
 ## Competitors
 
-| Competitor | Site | Instagram | Facebook | TikTok | Other |
-|---|---|---|---|---|---|
+| Competitor | Site | Instagram | Facebook | TikTok | YouTube | Other |
+|---|---|---|---|---|---|---|
 
 ## Competitor matrix
 

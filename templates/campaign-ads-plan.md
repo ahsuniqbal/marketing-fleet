@@ -19,6 +19,21 @@
 |---|---|---|---|---|---|---|
 | `<NN>-<persona>` | A1 | | | | budget × 7 ÷ CPA = | `<NN>-reel-01` v1, v2 |
 
+### TikTok — Campaign `<client>-<NN>-<slug>-<objective>`
+
+**Objective:** · **Optimisation event:** · **Min budgets (current, from Ads Manager):** campaign / ad group
+· **Spark Ads:** yes / no (posts and authorisation codes listed in the launch checklist)
+
+| Ad group | Audience | Age | Daily budget | Start | Forecast events / week (~50) | Ads (≤4: deliverable ID · variant) |
+|---|---|---|---|---|---|---|
+
+### YouTube (Google Ads) — Campaign `<client>-<NN>-<slug>-<demandgen|video>`
+
+**Campaign type:** Demand Gen / Video · **Goal:** · **Bidding:**
+
+| Ad group | Audience | Daily budget | Ads (deliverable ID · variant) | Video on channel (unlisted URL, uploaded by human) |
+|---|---|---|---|---|
+
 ## Audiences
 
 | ID | Persona | Location | Age | Language | Interests / keywords | Exclusions | Est. size |
