@@ -47,6 +47,10 @@ never hears, the ads plan ships the old one, and review finds three versions of 
    **Notified:** copywriter, graphic-designer, video-producer, performance-marketer
    ```
 
+   With animation or story on, the blast radius also covers locked story scripts
+   (`story-writer`), approved animatics and rendered clips (`animator` — render time is not
+   refundable either), and `Story` / `Mascot` values in the deliverables table.
+
 6. **Update the brief body** — deliverables table, message hierarchy, copy needs — and
    `calendar.csv` if rows change.
 7. **Notify every affected agent** with their specific action. Notify `brand-reviewer` if C.6 has

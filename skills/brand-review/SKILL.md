@@ -33,6 +33,8 @@ You never change a deliverable. You find, evidence, and assign. The owner fixes 
 | **Brand kit** | Look at every PNG and at video frames: colours, type, logo usage and clear space match `brand-kit.md`. Grep `studio/` sources for hardcoded hex, px, or font names |
 | **Product read** | Looking at the render, a stranger can tell what the product is. No silhouette, pack, or prop that reads as another category — e.g. a bottle that reads as wine or beer, which also invites alcohol-policy review on ad platforms. Log it as `major` on paid creative |
 | **Product in use** | Paid creative whose message depends on the result ("a hot latte at home") shows the product in use or the finished result — the drink in a cup, the meal on a plate — not the pack alone |
+| **Story and mascot** | Only when CONVENTIONS turns them on. Story IDs follow their locked script and a `story-bible.md` format; the mascot and characters are on-model (shape, colour, proportion, personality) against the bible, `brand-kit/mascot/`, and earlier campaigns; the mascot appears on exactly the IDs the brief marks `Mascot: yes`; no claim implied by an action (a child chewing a toy implies "safe"); nothing makes the video read as made for children unless the bible says it is |
+| **Animation** | Look at animated frames for flicker, popping, intersecting geometry, and text baked into the shot; every imported or generated asset in `animation/assets.md` has a source, licence, and credit cost; each animated ID has an approved animatic recorded in `shotlist.md` while the CONVENTIONS animatic gate is `every` |
 | **Spelling** | Copy, on-image text, captions, `.srt`, brand and product names |
 | **Specs** | Sizes and ratios per `CONVENTIONS.md`; video duration matches the brief and every target platform's maximum; text inside safe zones — for a 9:16 cross-posted to TikTok or Shorts, the combined short-form zone (right-side buttons included); long-form YouTube has chapters in the description and a clear end-screen window; thumbnails readable at 168×94 |
 | **Music** | Every video going to TikTok uses commercial-safe music; Shorts over 60 s carry no claimable track |
@@ -56,8 +58,10 @@ and the next run open them. Evidence outside the repo is lost when the session e
    severity, owner, status `open`.
    - **Severity:** `blocker` — legal, claims, wrong brand, broken file, spend risk; `major` —
      visible off-brand, spec or copy-limit failure; `minor` — polish.
-   - **Owner:** copywriter (words), graphic-designer (static), video-producer (video),
-     performance-marketer (ads files, UTMs). A defect in the brief itself → campaign-strategist.
+   - **Owner:** copywriter (words), graphic-designer (static), video-producer (video assembly,
+     text, captions, audio), story-writer (story scripts — beats, action, story-bible fit),
+     animator (animated shots, mascot model and poses), performance-marketer (ads files, UTMs).
+     A defect in the brief itself → campaign-strategist.
 2. **Verdict.** Pass when no `blocker` or `major` is `open`, `fixed`, or `reopened`.
 3. **Re-run** after owners run `fix-review`: check every `fixed` entry and its neighbours (same
    deliverable, other ratios and variants). Move to `verified` or `reopened` with a history line.

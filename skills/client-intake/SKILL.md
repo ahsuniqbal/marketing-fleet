@@ -37,7 +37,18 @@ wrong budget, a missed do-not, or an unstated goal is paid for on every campaign
    - Approvers: who signs off at each client gate
 5. **Check scope against `CONVENTIONS.md`.** A platform the agency does not serve is an open
    question, not a silent addition.
-6. **Write open questions** with options and what each implies. The human takes them to the
+6. **Animation and story — ask, never assume.** Three questions, with what each answer turns on:
+   - **Animated videos?** yes / no. Yes adds `animator` (Blender studio at F.3d, animated
+     deliverables in campaigns). Animation takes longer to make than stock or motion video.
+   - **Story in videos?** in animated videos / in stock videos / both / none. Any answer but
+     none adds `story-writer` (story bible at F.2c, story scripts in campaigns). The creative
+     brief still decides per deliverable; this is the default.
+   - **Mascot?** yes / no. Yes adds the mascot to the story bible, the Blender studio, and the
+     brand kit, and every creative brief asks the user, deliverable by deliverable, whether the
+     mascot appears.
+   Write the client's answers in the intake, and fill CONVENTIONS **Animation & story** once the
+   client confirms them. Unanswered → open question; the stages stay off until answered.
+7. **Write open questions** with options and what each implies. The human takes them to the
    client.
 
 ## Checklist
@@ -48,6 +59,7 @@ wrong budget, a missed do-not, or an unstated goal is paid for on every campaign
 - [ ] Do-nots and regulated categories captured
 - [ ] Assumptions separated from client statements
 - [ ] Platforms checked against `CONVENTIONS.md`
+- [ ] Animation, story, and mascot asked; answers in the intake and CONVENTIONS (or open)
 - [ ] Approvers named for each client gate
 - [ ] Open questions listed with implications
 

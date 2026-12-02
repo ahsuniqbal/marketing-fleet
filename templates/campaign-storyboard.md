@@ -1,13 +1,14 @@
 # Storyboard — <NN>-<deliverable-id>
 
-**Script:** `copy/scripts/<id>.md` · **Script status:** locked / draft
+**Script:** `copy/scripts/<id>.md` · **Script status:** locked / draft · **Story:** yes / no
+**Mode:** motion / hybrid / animation · **Shot list (animation):** `animation/shotlist.md`
 **Duration (brief):** <s>s · **Duration (storyboard):** <s>s
 **Ratios:** 9:16 / 1:1 / 4:5 / 16:9 · **Composition:** `studio/video/src/campaigns/NN/<id>.tsx`
 **Platforms:** IG/FB Reel · TikTok · YouTube Short · YouTube long-form (from the brief)
 
 ## Scenes
 
-| # | In | Out | Visual | On-screen text | VO line | Asset (source) | Transition |
+| # | In | Out | Visual | On-screen text | VO line | Asset (source: stock URL or animator `<id>-sh<NN>`) | Transition |
 |---|---|---|---|---|---|---|---|
 | 1 | 0:00 | 0:03 | HOOK — | | | | cut |
 | 2 | | | | | | | |

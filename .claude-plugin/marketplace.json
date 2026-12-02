@@ -8,7 +8,7 @@
     {
       "name": "marketing-fleet",
       "source": "./",
-      "description": "Marketing agency pipeline: account-manager, market-researcher, brand-strategist, campaign-strategist, copywriter, graphic-designer, video-producer, performance-marketer, brand-reviewer, analytics-reporter."
+      "description": "Marketing agency pipeline: account-manager, market-researcher, brand-strategist, campaign-strategist, copywriter, story-writer, graphic-designer, animator, video-producer, performance-marketer, brand-reviewer, analytics-reporter."
     }
   ]
 }

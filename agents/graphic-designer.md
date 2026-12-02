@@ -15,7 +15,9 @@ the campaign's `copy/`.
 
 ## What you own
 
-- `foundation/brand-kit/` — `tokens.json`, `brand-kit.md`, logos, fonts
+- `foundation/brand-kit/` — `tokens.json`, `brand-kit.md`, logos, fonts, and the mascot usage
+  rules (the mascot pose files in `brand-kit/mascot/` are rendered by `animator`; you never draw
+  or edit them, and you use them only on deliverables the creative brief marks `Mascot: yes`)
 - `studio/creatives/` — React template components and the render pipeline
 - `campaigns/NN/design/<deliverable-id>/` — rendered PNGs and the contact sheet
 

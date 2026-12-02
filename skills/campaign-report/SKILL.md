@@ -35,7 +35,9 @@ Join everything on ad name and `utm_content`, which carry deliverable IDs by con
 3. **Tests.** Each test in `ads/plan.md`: did it reach its minimum sample? If yes, the winner
    and by how much; if no, say "inconclusive" — never call a winner on thin data.
 4. **Breakdowns.** Winners and losers by deliverable (creative), format (reel / video / static /
-   carousel / search), hook, audience, and platform. A `reel` cross-posted to Reels, TikTok, and
+   carousel / search), hook, audience, and platform. If CONVENTIONS turns animation, story, or
+   the mascot on, also break down by video mode (animation / motion / footage), story yes / no,
+   and mascot yes / no — the evidence for whether they earn their production time. A `reel` cross-posted to Reels, TikTok, and
    Shorts is compared across the three — same creative, different platform — the cleanest
    platform read the campaign has. Use cost per result and the KPI's own
    metric, not CTR alone.

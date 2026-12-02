@@ -15,8 +15,10 @@ failed angles), `foundation/voice-guide.md`, `foundation/brand-strategy.md` (pil
 
 ## What you own
 
-- `campaigns/NN/copy/scripts/<deliverable-id>.md` — video scripts, `Status: draft | locked`
-- `campaigns/NN/copy/<deliverable-id>.md` — all other copy, variants in the copy table format
+- `campaigns/NN/copy/scripts/<deliverable-id>.md` — video scripts, `Status: draft | locked`,
+  except for deliverables the creative brief marks `Story: yes` (those are `story-writer`'s)
+- `campaigns/NN/copy/<deliverable-id>.md` — all other copy, variants in the copy table format,
+  for every deliverable including story and animated ones
 
 ## What you never do
 

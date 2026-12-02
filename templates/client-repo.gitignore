@@ -10,3 +10,6 @@ campaigns/*/video/raw/
 campaigns/*/video/proxies/
 campaigns/*/video/frames/
 studio/video/out/
+studio/animation/out/
+campaigns/*/animation/frames/
+*.blend1

@@ -1,7 +1,8 @@
 # marketing-fleet
 
-A marketing agency as a Claude Code plugin. Ten role agents, twenty-seven skills, and a document
-spine that carries a client from the first call to launched, measured campaigns.
+A marketing agency as a Claude Code plugin. Twelve role agents, thirty-one skills, and a document
+spine that carries a client from the first call to launched, measured campaigns. Animation and
+story-led video are optional, switched on per client at onboarding.
 
 Built around one constraint: **campaigns ship one at a time, per client, and every campaign
 starts from what the last one learned.** Volume is not the goal — consistency and compounding
@@ -9,8 +10,8 @@ are. Campaign 7 must sound and look like campaign 1, and perform better.
 
 ## Pipeline reference
 
-[pipeline.html](pipeline.html) is the whole pipeline on one page — flow diagram, all twenty-three
-stages, the nine human gates, the agent roster, the skill index, and the tool stack. Open it in a
+[pipeline.html](pipeline.html) is the whole pipeline on one page — flow diagram, all twenty-seven
+stages (four of them optional), the ten human gates (one optional), the agent roster, the skill index, and the tool stack. Open it in a
 browser straight from the repo; it is a single self-contained file with no build step. It is a
 visual reference generated from this README — update both together.
 
@@ -83,6 +84,7 @@ Every default in this fleet is free or free-tier. Paid tools are optional and br
 | Stock imagery and footage | Pexels / Pixabay / Unsplash APIs (free keys) | — |
 | AI images / b-roll | — | fal.ai / Replicate MCP (pay per use) |
 | Video | Remotion, ffmpeg, whisper.cpp, MediaPipe | — |
+| Animation (optional) | Blender 4.2+ headless, Blender MCP | Asset libraries and 3D generation through the Blender MCP (per CONVENTIONS) |
 | Voiceover | ElevenLabs MCP (free tier, ~10k chars/month), Kokoro TTS fallback | Paid ElevenLabs plan |
 | Analytics | Google Analytics MCP, Meta / TikTok / Google Ads exports, YouTube Studio and TikTok analytics exports | Ads platform MCPs |
 | Content calendar | `calendar.csv` in the spine | Notion / Google Sheets sync |
@@ -99,6 +101,9 @@ launch checklist; a human imports, reviews, and publishes.
 - **Music on TikTok.** Business accounts may only use TikTok's Commercial Music Library or
   properly licensed stock; trending sounds are for personal accounts. `brand-review` checks it.
 - **Stock assets** follow each provider's license. `brand-reviewer` checks attribution notes.
+- **Blender** is free (GPL); the images and video you render with it are yours. Imported models
+  follow their own licences (Poly Haven is CC0; Sketchfab varies per model), and 3D generation
+  services have their own terms — `animator` logs every asset and `brand-reviewer` checks it.
 - **Scraping** uses public data only. You are responsible for each platform's terms.
 
 ## Setup
@@ -151,13 +156,30 @@ launch checklist; a human imports, reviews, and publishes.
    | Kokoro TTS (optional) | draft and fallback voiceover without ElevenLabs | `pip install kokoro soundfile` (macOS `say` also works for drafts) |
    | MediaPipe (optional) | subject-tracked vertical reframes of client footage | `pip install mediapipe` |
    | Git LFS | keeps re-rendered images, video, and audio out of git history | `brew install git-lfs && git lfs install` |
+   | Blender 4.2+ (animation clients only) | animated shots and the mascot, rendered headless | blender.org or `brew install --cask blender` |
 
 4. **Git LFS for media.** Every review run re-renders PNGs and MP4s; committed as plain files,
    each version stays in history and a repo reaches hundreds of MB in one campaign.
    [templates/client-repo.gitattributes](templates/client-repo.gitattributes) tracks `*.png`,
-   `*.jpg`, `*.mp4`, `*.mov`, `*.mp3`, `*.wav`, and `*.aiff` with LFS. `/onboard` copies it to the
-   client repo as `.gitattributes` if missing, next to the `.gitignore` rules. Run
+   `*.jpg`, `*.mp4`, `*.mov`, `*.mp3`, `*.wav`, `*.aiff`, and `*.blend` with LFS. `/onboard` copies
+   it to the client repo as `.gitattributes` if missing, next to the `.gitignore` rules. Run
    `git lfs install` once per machine before the first media commit.
+
+5. **Blender MCP — only for clients with animation or a mascot.** The plugin does not declare a
+   Blender MCP server: there are several, and each needs an add-on inside the Blender app, so you
+   install it yourself, once per machine. `animator` works without it — it renders headless from
+   scripts and inspects still frames — but with it, it can build scenes live and look at them,
+   which is faster and catches more. Any Blender MCP that can run Python inside Blender works.
+   For example, the open-source `blender-mcp`:
+
+   ```bash
+   claude mcp add blender uvx blender-mcp
+   ```
+
+   Then in Blender: download `addon.py` from github.com/ahujasid/blender-mcp, Edit → Preferences →
+   Add-ons → Install, enable "Interface: Blender MCP", and in the 3D View sidebar (N) click
+   **Connect**. Keep Blender open while `animator` works. Check with `claude mcp list`. Follow
+   the server's own README if its steps have changed — and use one Blender MCP, not two.
 
 The MCP servers are declared in [.mcp.json](.mcp.json). The browser server is named
 `marketing-playwright` so it does not collide with another plugin's `playwright` server; its tools
@@ -182,15 +204,18 @@ its root.
     research/raw/        raw scrape output, so nothing is scraped twice
     brand-strategy.md    positioning, messaging pillars, claims policy
     voice-guide.md       tone, do/don't, example lines, banned words
+    story-bible.md       optional — characters, mascot personality, formats, idea bank
     brand-kit/
-      tokens.json        THE VISUAL SOURCE OF TRUTH — read by creatives and video
-      brand-kit.md       usage rules, logo, type, color, imagery
+      tokens.json        THE VISUAL SOURCE OF TRUTH — read by creatives, video, and animation
+      brand-kit.md       usage rules, logo, type, color, imagery, mascot
       logos/  fonts/
+      mascot/            optional — mascot pose PNGs rendered by animator
     roadmap.md           ordered campaign queue (`order:` list), with a reason for each position
   playbook.md            THE LEARNING LEDGER — read at the start of every campaign
   studio/
     creatives/           React templates + render script (static creatives)
-    video/               Remotion project (motion graphics and footage edits)
+    video/               Remotion project (motion graphics, footage edits, final assembly)
+    animation/           optional — Blender helpers, mascot and characters, scene scripts
   campaigns/
     NN-<slug>/
       brief.md           what the client wants from this campaign
@@ -202,6 +227,7 @@ its root.
                          render-manifest.json, contact-sheet.html
       video/             storyboard.md, assets.md, footage-log.md, edl.json, transcripts/,
                          reframe/, renders/; raw/, proxies/, frames/ (gitignored)
+      animation/         optional — shotlist.md, animatic/, clips/, assets.md; frames/ (gitignored)
       ads/               plan.md, utm-sheet.csv, asset-map.md, launch-checklist.md,
                          meta-bulk-import.csv, tiktok-bulk-import.*, google-ads-editor.csv,
                          templates/ (headers exported from your own ad accounts),
@@ -227,15 +253,18 @@ Templates for all documents are in [templates/](templates/).
 | F.1b ⟂ | market-researcher | `social-research` | `foundation/social-research.md`, `foundation/research/raw/` |
 | F.2a | brand-strategist | `brand-strategy` | `foundation/brand-strategy.md` |
 | F.2b | brand-strategist | `voice-guide` | `foundation/voice-guide.md` |
-| 🚦 | | | Client approves positioning and voice |
+| F.2c ◇ | story-writer | `story-bible` | `foundation/story-bible.md` |
+| 🚦 | | | Client approves positioning, voice, and the story bible (if F.2c ran) |
 | F.3a | graphic-designer | `brand-kit` | `foundation/brand-kit/` |
 | F.3b ⟂ | graphic-designer | `design-templates` | `studio/creatives/` base templates |
 | F.3c ⟂ | video-producer | `video-foundation` | `studio/video/` Remotion project, brand intro/outro, captions |
-| 🚦 | | | Client approves the brand kit and templates |
+| F.3d ⟂ ◇ | animator | `animation-foundation` | `studio/animation/` Blender studio, mascot and characters, `brand-kit/mascot/` poses |
+| 🚦 | | | Client approves the brand kit, templates, and (if F.3d ran) mascot and animation samples |
 | F.4 | account-manager + campaign-strategist | `campaign-roadmap` | `foundation/roadmap.md`, seeded `playbook.md` |
 | 🚦 | | | Client approves the campaign queue |
 
-F.3b and F.3c both start after F.3a — they read `tokens.json`.
+F.3b, F.3c, and F.3d start after F.3a — they read `tokens.json`. ◇ marks an optional stage; see
+[Animation and story](#animation-and-story--optional-per-client).
 
 Every 🚦 is recorded in the document it approves as `client-approved (<name>, <date>)` or
 `user-approved (<name>, <date>)`. A gate without a recorded name and date has not been passed.
@@ -250,8 +279,11 @@ Every 🚦 is recorded in the document it approves as `client-approved (<name>, 
 | C.2 | campaign-strategist | `campaign-strategy`, `content-calendar` | `strategy.md`, `calendar.csv` |
 | 🚦 | | | User approves strategy and calendar |
 | C.3 | campaign-strategist | `creative-brief` | `creative-brief.md` → **freeze** |
-| C.4a ⟂ | copywriter | `write-script`, then `write-copy` | `copy/` |
+| C.4a ⟂ ◇ | story-writer | `write-story` (`Story: yes` IDs) | `copy/scripts/` |
+| C.4a ⟂ | copywriter | `write-script` (`Story: no` IDs), then `write-copy` | `copy/` |
 | C.4b ⟂ | graphic-designer | `produce-creatives` | `design/` |
+| C.4c ⟂ ◇ | animator | `animate` (`animation` IDs) | `animation/` |
+| 🚦 ◇ | | | User approves each animated ID's animatic before final render |
 | C.4c ⟂ | video-producer | `produce-video` and/or `edit-footage` | `video/` |
 | C.4d ⟂ | performance-marketer | `ads-plan` | `ads/plan.md`, `ads/utm-sheet.csv` |
 | C.5 | performance-marketer | `ads-export` | import files, `ads/launch-checklist.md` |
@@ -263,9 +295,51 @@ Every 🚦 is recorded in the document it approves as `client-approved (<name>, 
 C.4a–d run in parallel; the frozen creative brief is what makes that safe. One ordering rule
 inside C.4: `copywriter` delivers and locks scripts first, because `video-producer` cannot record
 voiceover until a script is locked. Until then video works on storyboard, footage logging, and
-asset gathering.
+asset gathering. With animation on, the chain is longer: story locked → shot list → animatic 🚦 →
+final render → assembly in Remotion — so animated IDs start first.
 
 Any deliverable change after C.3 goes through `amend-brief` (campaign-strategist). No exceptions.
+
+## Animation and story — optional, per client
+
+Not every client needs animated video or story-led reels, so neither is part of the fixed
+pipeline. At F.0, `client-intake` asks three questions and the answers go into the client's
+CONVENTIONS **Animation & story** section:
+
+| Question | If yes | Adds |
+|---|---|---|
+| Animated videos? | `animator` builds a Blender studio at F.3d and makes `animation` deliverables at C.4c | F.3d, C.4c `animate`, animatic gate |
+| Story in videos — animated, stock, both, or none? | `story-writer` writes the story bible at F.2c and the script of every `Story: yes` deliverable | F.2c, C.4a `write-story` |
+| Mascot? | the mascot is defined in the story bible, built in Blender, and rendered as poses for the brand kit | F.2c and F.3d (even without animated videos) |
+
+All off → the pipeline is exactly the core flow. Turned on later → update CONVENTIONS and run
+the matching foundation stage on its own, with its own gate.
+
+**Per deliverable, not per client.** At C.3 the creative brief asks the user, for every
+deliverable, `Story: yes/no` (videos) and `Mascot: yes/no` (videos and statics). One reel can be
+a story and the next not; one static can carry the mascot and the next not.
+
+**Who does what.**
+
+| Step | Owner |
+|---|---|
+| Story bible: why stories, viewer, mascot and characters, formats, limits, idea bank | story-writer |
+| Story script for `Story: yes` IDs (stock or animated) | story-writer |
+| Script for `Story: no` IDs; captions, titles, ad copy for every ID | copywriter |
+| Footage check for a stock story, before it locks | video-producer |
+| Blender studio, mascot, characters, shot list, animatic, clean clips, mascot poses | animator |
+| Text, captions, VO, music, end card, every ratio — the finished video | video-producer (Remotion) |
+| Mascot usage rules and use on statics | graphic-designer |
+
+**Why Blender and Remotion both.** Blender makes the moving pictures; Remotion makes the
+finished video. Text, captions, and the end card stay out of Blender so a typo or an A/B hook is
+a seconds-long Remotion re-render, not a new Blender render — and so animation, stock, and
+footage can be cut into one video. The 2D look is made in Blender too (toon shading and Line Art),
+so the same mascot works in both looks.
+
+**The animatic gate.** A final Blender render costs minutes per second of video. While
+CONVENTIONS sets the animatic gate to `every` (the default), the user approves each animated
+deliverable's cheap animatic before the final render. Turn it off only when the user decides to.
 
 ## Phase C — Report and close, after the flight (`/report`)
 
@@ -293,8 +367,10 @@ Any deliverable change after C.3 goes through `amend-brief` (campaign-strategist
 | `brand-strategist` | opus | Positioning, messaging pillars, voice, claims policy |
 | `campaign-strategist` | opus | Roadmap, campaign strategy, calendar, the frozen creative brief |
 | `copywriter` | sonnet | All words: ad copy, captions, landing copy, emails, scripts |
-| `graphic-designer` | sonnet | Brand kit, templates, static creatives |
-| `video-producer` | sonnet | Remotion foundation, motion videos, raw footage edits |
+| `story-writer` ◇ | opus | Story bible, mascot personality, story scripts for `Story: yes` deliverables |
+| `graphic-designer` | sonnet | Brand kit, templates, static creatives, mascot usage rules |
+| `animator` ◇ | opus | Blender studio, 2D and 3D looks, mascot and characters, animatics, clean animated clips, mascot poses |
+| `video-producer` | sonnet | Remotion foundation, motion videos, raw footage edits, final assembly of animated videos |
 | `performance-marketer` | sonnet | Ad structure, audiences, UTMs, test plan, import files |
 | `brand-reviewer` | opus | Cross-campaign consistency, compliance, specs — the review loop |
 | `analytics-reporter` | sonnet | Tracking, reporting, and the playbook |
@@ -308,24 +384,28 @@ Any deliverable change after C.3 goes through `amend-brief` (campaign-strategist
 | `social-research` | F.1b | market-researcher | `intake.md`, `research.md` competitor list | `foundation/social-research.md`, `foundation/research/raw/` |
 | `brand-strategy` | F.2a | brand-strategist | `intake.md`, `research.md`, `social-research.md` | `foundation/brand-strategy.md` |
 | `voice-guide` | F.2b | brand-strategist | `brand-strategy.md`, `social-research.md` | `foundation/voice-guide.md` |
-| `brand-kit` | F.3a | graphic-designer | `brand-strategy.md`, client assets | `foundation/brand-kit/` |
+| `story-bible` ◇ | F.2c | story-writer | `brand-strategy.md`, `voice-guide.md`, `research.md`, `social-research.md` | `foundation/story-bible.md` |
+| `brand-kit` | F.3a | graphic-designer | `brand-strategy.md`, `story-bible.md` mascot, client assets | `foundation/brand-kit/` |
 | `design-templates` | F.3b | graphic-designer | `brand-kit/`, `social-research.md` format mix | `studio/creatives/` |
 | `video-foundation` | F.3c | video-producer | `brand-kit/`, `voice-guide.md` | `studio/video/` |
+| `animation-foundation` ◇ | F.3d | animator | `brand-kit/`, `story-bible.md` | `studio/animation/`, `brand-kit/mascot/` |
 | `campaign-roadmap` | F.4 | account-manager + campaign-strategist | all foundation docs | `foundation/roadmap.md`, `playbook.md` |
 | `campaign-brief` | C.1 | account-manager | `roadmap.md`, `playbook.md`, client input | `campaigns/NN/brief.md` |
 | `campaign-strategy` | C.2 | campaign-strategist | `brief.md`, foundation (incl. `intake.md` margin and capacity), `playbook.md` | `strategy.md` (forecast, capacity check, unit economics) |
 | `content-calendar` | C.2 | campaign-strategist | `strategy.md`, `social-research.md` | `calendar.csv` |
 | `creative-brief` | C.3 | campaign-strategist | `strategy.md`, `calendar.csv` | `creative-brief.md` (frozen) |
 | `amend-brief` | C.4, on demand | campaign-strategist | the blocker, `creative-brief.md` | amendment + changelog |
-| `write-script` | C.4a | copywriter | `creative-brief.md`, `voice-guide.md` | `copy/scripts/<id>.md` |
+| `write-story` ◇ | C.4a | story-writer | `creative-brief.md`, `story-bible.md`, `voice-guide.md` | `copy/scripts/<id>.md` (`Story: yes`) |
+| `write-script` | C.4a | copywriter | `creative-brief.md`, `voice-guide.md` | `copy/scripts/<id>.md` (`Story: no`) |
 | `write-copy` | C.4a | copywriter | `creative-brief.md`, `voice-guide.md`, `brand-strategy.md` | `copy/<id>.md` |
 | `produce-creatives` | C.4b | graphic-designer | `creative-brief.md`, `copy/`, `brand-kit/` | `design/<id>/` |
-| `produce-video` | C.4c | video-producer | `creative-brief.md`, `copy/scripts/`, `brand-kit/` | `video/` |
+| `animate` ◇ | C.4c | animator | `creative-brief.md`, `copy/scripts/` (locked), `story-bible.md`, `studio/animation/` | `animation/` shot list, animatic, clips; mascot poses on request |
+| `produce-video` | C.4c | video-producer | `creative-brief.md`, `copy/scripts/`, `brand-kit/`, `animation/clips/` | `video/` |
 | `edit-footage` | C.4c | video-producer | `creative-brief.md`, `video/raw/`, `copy/scripts/` | `video/` |
 | `ads-plan` | C.4d | performance-marketer | `strategy.md`, `creative-brief.md`, `research.md` personas | `ads/plan.md`, `ads/utm-sheet.csv` |
 | `ads-export` | C.5 | performance-marketer | `ads/plan.md`, `copy/`, `design/`, `video/renders/` | import files, `ads/launch-checklist.md` |
 | `brand-review` | C.6 | brand-reviewer | every deliverable, foundation, `playbook.md` | `review-log.md` |
-| `fix-review` | C.6 | copywriter / graphic-designer / video-producer / performance-marketer | `review-log.md` | fixed deliverables, fix notes |
+| `fix-review` | C.6 | copywriter / story-writer / graphic-designer / animator / video-producer / performance-marketer | `review-log.md` | fixed deliverables, fix notes |
 | `tracking-check` | C.7 | analytics-reporter | `strategy.md` KPIs, `ads/utm-sheet.csv` | `tracking-check.md` |
 | `approval-pack` | C.8 | account-manager | everything in the campaign | `approval/index.html`, `approval/approval.md` |
 | `campaign-report` | C.9 | analytics-reporter | `strategy.md`, GA4, Ads Manager exports | `report.md`, `report.html` |

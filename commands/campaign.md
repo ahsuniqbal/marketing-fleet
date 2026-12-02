@@ -28,8 +28,10 @@ Skipping this is how a campaign retests a hook that already failed.
 | 🚦 | — | — | **STOP.** User approves KPIs, mix, budget split, and calendar. |
 | C.3 | `campaign-strategist` | `creative-brief` | `creative-brief.md` |
 | 🚦 | — | — | **STOP. CREATIVE BRIEF FROZEN.** This gate is what makes C.4 safe. |
-| C.4a ⟂ | `copywriter` | `write-script` → `write-copy` | `copy/` |
+| C.4a ⟂ ◇ | `story-writer` | `write-story` (`Story: yes` IDs) | `copy/scripts/` |
+| C.4a ⟂ | `copywriter` | `write-script` (`Story: no` IDs) → `write-copy` | `copy/` |
 | C.4b ⟂ | `graphic-designer` | `produce-creatives` | `design/` |
+| C.4c ⟂ ◇ | `animator` | `animate` (`animation` IDs) — 🚦 animatic per ID, then final render | `animation/` |
 | C.4c ⟂ | `video-producer` | `produce-video` / `edit-footage` | `video/` |
 | C.4d ⟂ | `performance-marketer` | `ads-plan` | `ads/plan.md`, `ads/utm-sheet.csv` |
 | C.5 | `performance-marketer` | `ads-export` | import files, `ads/launch-checklist.md` |
@@ -45,6 +47,20 @@ from `copy/` as they land. C.5 starts when the copy, design, and video deliverab
 exist.
 
 If the client supplied raw footage, it goes in `campaigns/NN/video/raw/` before C.4 starts.
+
+### ◇ Animation and story — only when CONVENTIONS turns them on
+
+- At C.3 the creative brief asks the user, deliverable by deliverable, for `Story: yes/no` and
+  (mascot on) `Mascot: yes/no`. The brief does not freeze with a blank.
+- Order for an animated story ID: `story-writer` locks the story → `animator` makes the shot
+  list and animatic → **🚦 the user approves the animatic** (while CONVENTIONS sets the
+  animatic gate to `every`) → `animator` renders final clips → `video-producer` assembles text,
+  VO, captions, music, and the end card. Start animated IDs first; they are the long pole.
+- Order for a stock story ID: `story-writer` sends beats to `video-producer` for a footage
+  check → locks the story → `video-producer` produces it.
+- `graphic-designer` uses mascot poses from `brand-kit/mascot/` on `Mascot: yes` statics and
+  requests missing poses from `animator`.
+- The animatic gate is a stop inside C.4c: other C.4 work continues while it waits.
 
 ## C.6 — the review loop
 

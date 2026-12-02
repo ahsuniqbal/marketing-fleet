@@ -143,6 +143,33 @@ from `social-research.md` and the playbook — not the maximum.
 Optional tools enabled for this client (agents use none of these unless listed): TBD
 (e.g. Figma MCP, Canva MCP, fal.ai, Semrush)
 
+## Animation & story
+
+Opt-in per client. `client-intake` asks the three questions at F.0; the answers go here. With
+everything off, the pipeline runs without `story-writer` and `animator`. Turning something on
+later: change it here, then run the matching foundation stage on demand (`story-bible`,
+`animation-foundation`) with its own gate.
+
+| Field | Value |
+|---|---|
+| Animated videos | TBD (yes / no) |
+| Story in videos — default | TBD (animated / stock / both / none). The creative brief sets `Story: yes/no` per deliverable; this is only the default it starts from |
+| Mascot | TBD (yes / no). If yes, the creative brief asks the user `Mascot: yes/no` for every deliverable |
+| Default animation look | TBD (3d / 2d) — the creative brief may override per deliverable |
+| Blender | TBD (path and version, 4.2+; filled by `animation-foundation`) |
+| Render engine | Eevee (Cycles only for a hero shot named in the creative brief) |
+| Final render samples | 64 |
+| Animatic gate | every (the user approves each animated deliverable's animatic before final render; set to `off` only when the user decides it is no longer needed) |
+| Asset import (Poly Haven, Sketchfab, Poly Pizza) | TBD (allowed / not allowed) — licence logged per asset |
+| 3D generation | TBD (not allowed / allowed up to <n> credits per month) — ask the user before each use |
+
+Stages this turns on:
+
+| Setting | Stage | Agent |
+|---|---|---|
+| Story on, or mascot yes | F.2c `story-bible`; C.4a `write-story` for `Story: yes` deliverables | story-writer |
+| Animated videos yes, or mascot yes | F.3d `animation-foundation`; C.4c `animate` for `animation` deliverables and mascot poses | animator |
+
 ## Naming
 
 - Clients: one git repository per client; the client slug is set in the **Client** table above

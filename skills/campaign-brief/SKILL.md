@@ -32,7 +32,9 @@ the argument to approval day, when every asset already exists.
    each against the claims policy in `brand-strategy.md`. Unproven claims go to open questions.
 7. **Mandatories and avoids.** Legal lines, partner marks, product shots, banned topics, and any
    client-supplied footage — with where it lives and when it arrives. `video-producer` needs that
-   to choose motion or footage mode.
+   to choose motion or footage mode. If CONVENTIONS "Animation & story" has anything on, record
+   any client wish for this campaign that differs from its defaults (more or fewer animated or
+   story videos, mascot in or out). The per-deliverable decision is made with the user at C.3.
 8. **Success in the client's words.** Quote it. `campaign-strategy` turns it into KPIs; do not
    invent numbers here.
 9. **Out of scope.** Write it. Unwritten exclusions become extra deliverables at C.4.

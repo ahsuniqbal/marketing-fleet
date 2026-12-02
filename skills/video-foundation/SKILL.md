@@ -54,6 +54,11 @@ All dependencies live in `studio/video/package.json`.
      *all three* zone for 9:16; YouTube end-screen area for 16:9
    - `EndScreen` — 16:9, 5–20 s, CTA and brand on one side, the rest of the frame left clear for
      YouTube's end-screen elements
+   - `AnimationClip` — only if CONVENTIONS "Animation & story" turns animation on: plays a
+     sequence of animator clips (`staticFile` paths, in order) with optional per-ratio reframe
+     (scale and offset props, never a blind centre crop), and slots for on-screen text,
+     `Captions`, and `BrandOutro`. Animator clips arrive with no text; everything brand-layer
+     is added here
 4. **Transcription.** Install whisper.cpp with `@remotion/install-whisper-cpp` and download a
    model (`medium.en` for English; a multilingual model if `CONVENTIONS.md` lists other
    languages). Add a script `scripts/transcribe.ts` that outputs word-level JSON for `Captions`.

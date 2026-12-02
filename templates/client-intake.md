@@ -54,6 +54,16 @@ Launches, seasonal peaks, blackout dates.
 - Visual do-nots:
 - Regulated category (health, finance, alcohol, children, other):
 
+## Animation and story
+
+Copied to CONVENTIONS "Animation & story" once the client confirms.
+
+| Question | Answer | Turns on |
+|---|---|---|
+| Animated videos? | yes / no | `animator`: Blender studio (F.3d), animated deliverables |
+| Story in videos? | animated / stock / both / none | `story-writer`: story bible (F.2c), story scripts |
+| Mascot? | yes / no | mascot in story bible, Blender studio, brand kit; asked per deliverable in every creative brief |
+
 ## Assets available
 
 | Asset | Format | Where | Usage rights |

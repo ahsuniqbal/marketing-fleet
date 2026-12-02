@@ -53,8 +53,11 @@ All dependencies live in `studio/creatives/package.json`.
      bottom-right duration-badge area kept clear; also renders a 1080×1920 cover with text in
      the centre 1080×1440 (only if YouTube or TikTok is in scope)
    - `Banner` — display sizes, if paid display is in scope
-   Each takes props `{ headline, body?, image?, cta?, variant? }` and a `size` from
-   `CONVENTIONS.md`. Layout adapts per size; it does not just scale.
+   Each takes props `{ headline, body?, image?, cta?, variant?, mascot? }` and a `size` from
+   `CONVENTIONS.md`. Layout adapts per size; it does not just scale. `mascot` (only if
+   CONVENTIONS turns the mascot on) is a pose name from `foundation/brand-kit/mascot/`; each
+   template gives it a defined slot that respects the brand kit's mascot size and clear-space
+   rules, and the layout works with and without it.
 4. **Text fitting.** Long headlines shrink within the type scale, then wrap; never overflow or
    go below the minimum size. Log a warning when copy does not fit.
 5. **Images.** `object-fit: cover` with a focal-point prop; overlays from `color.overlay` to keep

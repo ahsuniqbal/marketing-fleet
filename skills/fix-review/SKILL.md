@@ -1,12 +1,12 @@
 ---
 name: fix-review
-description: Fix the brand review entries assigned to you in a campaign's review log — understand the defect from its evidence, fix it at the source, re-render or re-export, check sibling ratios and variants, and mark it fixed for brand-reviewer to verify. Use at stage C.6 between review runs, by copywriter, graphic-designer, video-producer, or performance-marketer. Never verifies or closes an entry.
+description: Fix the brand review entries assigned to you in a campaign's review log — understand the defect from its evidence, fix it at the source, re-render or re-export, check sibling ratios and variants, and mark it fixed for brand-reviewer to verify. Use at stage C.6 between review runs, by copywriter, story-writer, graphic-designer, animator, video-producer, or performance-marketer. Never verifies or closes an entry.
 ---
 
 # Fix review
 
-**Stage:** C.6 ↺ · **Agents:** copywriter, graphic-designer, video-producer,
-performance-marketer (and campaign-strategist for entries against the brief)
+**Stage:** C.6 ↺ · **Agents:** copywriter, story-writer, graphic-designer, animator,
+video-producer, performance-marketer (and campaign-strategist for entries against the brief)
 **Reads:** `campaigns/NN/review-log.md`, the cited evidence in `review-evidence/`,
 `creative-brief.md`, `voice-guide.md`, `brand-kit/`, `CONVENTIONS.md`
 **Writes:** the fixed deliverable, its re-render or re-export, and the entry's status and history
@@ -29,6 +29,11 @@ history — not fixed across the boundary.
      re-render with the render script. Never edit a PNG by hand.
    - Video: fix the composition or `edl.json`, re-render, re-normalise loudness. Never patch a
      rendered MP4.
+   - Story script: edit `copy/scripts/<id>.md` (unlock, fix, re-lock with the date), then tell
+     animator and video-producer which beats changed — their work may need redoing.
+   - Animated shot: fix the scene script in `studio/animation/`, re-render the shot with the
+     render script, and hand the new clip to video-producer to re-assemble. Never patch a clip.
+     A mascot or character fix changes `studio/animation/characters/` and is **structural**.
    - Ads files: fix the plan or the asset map, then regenerate the export.
    If the fix needs a token or template change, that is **structural** — say so.
 3. **Fix the siblings.** The same defect is usually in every ratio and variant of that

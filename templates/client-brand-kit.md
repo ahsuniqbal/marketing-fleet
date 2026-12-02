@@ -56,6 +56,21 @@ Logo reveal:
 - Allowed color combinations:
 - Overlay rule:
 
+## Mascot
+
+Only if CONVENTIONS "Animation & story" has the mascot on. Personality is in
+`foundation/story-bible.md`; the model is `studio/animation/characters/` (animator).
+
+| Pose | File | Use for |
+|---|---|---|
+| neutral | `mascot/neutral.png` | |
+| signature move | `mascot/<pose>.png` | |
+
+- Minimum size and clear space:
+- Placement rules (beside text, never covering the logo or the product):
+- Never: recolour, stretch, crop through the face, add props or text bubbles not in the bible
+- New pose: request from `animator`; never draw or edit one by hand
+
 ## Open questions
 
 | Question | Options | Implication |

@@ -39,7 +39,10 @@ work" is not a reason; "reels drew 3.1× the engagement of statics across the fi
    The paid total equals the brief's media budget exactly.
 7. **Format mix.** Shares per format, each justified by `social-research.md` engagement data or a
    playbook learning. This drives how many reels, carousels, and statics the creative brief asks
-   for — and therefore production cost.
+   for — and therefore production cost. If CONVENTIONS turns animation on, plan how many reels
+   are animated and check them against production time: each needs a story, a shot list, an
+   animatic approval, and render time (`studio/animation/README.md` gives minutes per second of
+   video). Animated reels are a hypothesis like any other format until the playbook has data.
 8. **Messaging map.** Per funnel stage: pillar from `brand-strategy.md`, angle, and proof. Proof
    must clear the claims policy.
 9. **Test plan.** One primary hypothesis (hook, format, audience, or offer). Secondary tests only

@@ -47,6 +47,10 @@ All dependencies live in `studio/creatives/package.json`.
    `UNSPLASH_ACCESS_KEY`, `PIXABAY_API_KEY`). Download the largest size. Record in
    `assets.md`: provider, URL, photographer, license, and any required attribution. Missing key →
    stop and ask; do not scrape images from search results.
+   **Mascot.** Only on IDs the creative brief marks `Mascot: yes` — never add it elsewhere, and
+   never leave it off those. Pass a pose from `foundation/brand-kit/mascot/` through the template's
+   `mascot` prop. If the layout needs a pose that does not exist, request it from `animator`
+   (`animate`, mascot pose on request) with the pose and size; do not draw, edit, or AI-generate one.
 4. **Compose.** Feed each template the copy variant, image, and size. Check safe zones from
    CONVENTIONS (story/reel text clear of top and bottom bands). Check contrast between text and
    image — add a token-based scrim rather than moving text off-brand.

@@ -7,7 +7,8 @@ description: Establish a client's visual identity as design tokens — color, ty
 
 **Stage:** F.3a · **Agent:** graphic-designer
 **Reads:** `foundation/brand-strategy.md`, `foundation/voice-guide.md`,
-`foundation/intake.md` (assets available), client logo and font files, existing brand book
+`foundation/intake.md` (assets available), `foundation/story-bible.md` (mascot look brief, if the
+mascot is on), client logo and font files, existing brand book
 **Writes:** `foundation/brand-kit/tokens.json` (template:
 `templates/client-tokens.json`), `brand-kit/brand-kit.md` (template:
 `templates/client-brand-kit.md`), `brand-kit/logos/`, `brand-kit/fonts/`
@@ -38,6 +39,12 @@ hardcoded anywhere else is a defect `brand-reviewer` will fail.
    crop rules, stock search keywords that match the brand, illustration style if any.
 8. **Usage rules** in `brand-kit.md`: logo clear space and minimum size, forbidden treatments,
    color combinations allowed on photos, how text sits over images.
+9. **Mascot** — only if CONVENTIONS "Animation & story" has the mascot on. The mascot's colours
+   are tokens like any other: add any it needs to `tokens.json` now, from the story bible's look
+   brief, so the animator builds it from tokens. After `animation-foundation` (F.3d) renders the
+   poses into `brand-kit/mascot/`, write the **Mascot** section of `brand-kit.md`: the pose list,
+   minimum size, clear space, placement rules, and forbidden treatments. You never draw, trace,
+   or edit the mascot; new poses come from `animator`.
 
 ## Checklist
 
@@ -49,6 +56,7 @@ hardcoded anywhere else is a defect `brand-reviewer` will fail.
 - [ ] Type scale covers display to legal
 - [ ] Motion tokens defined for video
 - [ ] Imagery and usage rules written
+- [ ] Mascot on: mascot section written once animator's poses exist, before the F.3 gate
 - [ ] `tokens.json` is valid JSON
 
 ## Failure modes

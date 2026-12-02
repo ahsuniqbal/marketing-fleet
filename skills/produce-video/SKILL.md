@@ -1,6 +1,6 @@
 ---
 name: produce-video
-description: Produce a campaign's motion videos from locked scripts — storyboard, stock assets, voiceover, word-level captions, a Remotion composition built from the brand kit, and loudness-normalised renders in every ratio the creative brief asks for. Use at stage C.4c for script-driven video with no client footage. For client-shot footage use edit-footage.
+description: Produce a campaign's motion and animated videos from locked scripts and stories — storyboard, stock assets or animator's Blender clips, voiceover, word-level captions, a Remotion composition built from the brand kit, and loudness-normalised renders in every ratio the creative brief asks for. Use at stage C.4c for script-driven and animated video with no client footage. For client-shot footage use edit-footage.
 ---
 
 # Produce video
@@ -22,10 +22,19 @@ not a style choice.
 
 ## Before starting
 
-- Only work deliverables the creative brief assigns to `video-producer` with mode `motion`. A `hybrid` deliverable uses this skill for the motion parts and `edit-footage`
-  for the client footage, assembled in one composition.
+- Only work deliverables the creative brief assigns to `video-producer` with mode `motion` or
+  `animation`. A `hybrid` deliverable uses this skill for the motion and animated parts and
+  `edit-footage` for the client footage, assembled in one composition.
 - The script must be **locked** — its header says `Status: locked`. Until then, storyboard and
-  gather assets only. Never record final voiceover against an unlocked script.
+  gather assets only. Never record final voiceover against an unlocked script. For a
+  `Story: yes` deliverable the script is `story-writer`'s story script; read its Action column as
+  the visual brief.
+- **Stock story footage check.** When `story-writer` sends the beats of a stock story before
+  lock, search stock for each beat and answer found / not found with a candidate link. They
+  rewrite unfindable beats; you do not improvise a different story at C.4c.
+- **Animation mode.** You do not make the animated shots. Wait for `animator`'s clips in
+  `campaigns/NN/animation/clips/` and the shot order in `animation/shotlist.md`. Until then,
+  storyboard, draft VO, and set up the composition with placeholder clips.
 - Read `playbook.md` for hook lengths, pacing, and caption styles that have already won or lost.
 
 ## Where tooling runs
@@ -44,6 +53,9 @@ All dependencies live in `studio/video/package.json`.
 2. **Gather assets.** Stock footage and music from Pexels / Pixabay (`PEXELS_API_KEY`,
    `PIXABAY_API_KEY`). Download into `studio/video/public/campaigns/NN/`. Record each in
    `video/assets.md` with URL, creator, and license. No asset without a recorded license.
+   Animation mode: copy animator's clips from `campaigns/NN/animation/clips/` into
+   `studio/video/public/campaigns/NN/` (the source of truth stays in `animation/clips/`) and list
+   them in `assets.md` as `animator — <clip>`; their licences live in `animation/assets.md`.
    Music for a video that goes to TikTok must be cleared for business accounts (licensed stock
    or TikTok's Commercial Music Library added at upload); note it in the storyboard. A Short
    longer than 60 s with a Content ID claim is blocked — avoid claimable tracks there.
@@ -60,7 +72,10 @@ All dependencies live in `studio/video/package.json`.
 6. **Compose.** Build `<id>.tsx` in `studio/video` from the components `video-foundation`
    created — `BrandIntro`, `BrandOutro`, `LowerThird`, `Captions` — and values from `tokens.json`
    only. Register one composition per ratio (9:16, 1:1 or 4:5, 16:9 as the brief requires). Keep
-   text inside the safe zones in `CONVENTIONS.md`.
+   text inside the safe zones in `CONVENTIONS.md`. Animation mode: build on `AnimationClip`, place
+   on-screen text where `shotlist.md` says the animator kept the frame clear, and follow its
+   reframe notes per ratio. A problem in a shot itself goes back to `animator` — never patch an
+   animated shot in Remotion beyond the reframe.
    - **9:16 cross-posted** to Reels, TikTok, and Shorts: one render, laid out inside the
      *Vertical short-form, all three* safe area (it adds TikTok's and Shorts' right-side
      buttons and deeper bottom band to the Reel zone). Render once; never a separate file per

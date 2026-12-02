@@ -57,7 +57,10 @@ points them there. If the playbook stops being scannable, it stops being read.
    *Offers and angles*, *Posting and timing*, *Voice notes*, *Things that failed — do not
    repeat*. Update the *Benchmarks* table with this campaign's numbers.
 4. Add reusable assets to *Creatives and templates* with their path, and recurring review
-   defects to *Review patterns* so producers check them first.
+   defects to *Review patterns* so producers check them first. With story or animation on: in
+   `foundation/story-bible.md`'s idea bank, mark the loglines used (with the campaign) and add
+   any story that won; add new characters, props, or scene scripts from `studio/animation/` to
+   *Creatives and templates*; and record render minutes per animated reel in *Benchmarks*.
 5. Move tested items out of *Open hypotheses*; add the new hypotheses the report raised, each
    with a target campaign.
 6. **Client decisions.** Copy every C.2–C.8 gate decision into the playbook's *Client

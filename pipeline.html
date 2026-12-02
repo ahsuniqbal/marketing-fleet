@@ -454,18 +454,19 @@
 
   <main>
     <header class="masthead">
-      <div class="eyebrow">Agency pipeline · marketing-fleet v0.1.0</div>
+      <div class="eyebrow">Agency pipeline · marketing-fleet v0.4.0</div>
       <h1>Marketing Fleet Pipeline</h1>
       <p class="standfirst">
-        Ten role agents and twenty-seven skills carrying a client from the first call to launched,
+        Twelve role agents and thirty-one skills carrying a client from the first call to launched,
         measured campaigns. Campaigns ship one at a time, per client, and every campaign starts from
         what the last one learned. Campaign 7 must sound and look like campaign 1 — and perform better.
+        Story-led and Blender-animated video are optional, switched on per client at onboarding.
       </p>
       <div class="meta">
-        <span><b>10</b> agents</span>
-        <span><b>27</b> skills</span>
-        <span><b>23</b> stages</span>
-        <span><b>9</b> human gates</span>
+        <span><b>12</b> agents</span>
+        <span><b>31</b> skills</span>
+        <span><b>27</b> stages (4 optional)</span>
+        <span><b>10</b> human gates (1 optional)</span>
         <span><b>4</b>-way parallel production</span>
       </div>
     </header>
@@ -516,13 +517,15 @@
     brand-strategy.md    <span class="c">positioning, pillars, claims policy</span>
     voice-guide.md       <span class="c">tone, do/don't, example lines, banned words</span>
     <b>brand-kit/</b>
-      <i>tokens.json</i>        <i>THE VISUAL SOURCE OF TRUTH — creatives and video</i>
-      brand-kit.md  logos/  fonts/
+      <i>tokens.json</i>        <i>THE VISUAL SOURCE OF TRUTH — creatives, video, animation</i>
+      brand-kit.md  logos/  fonts/  mascot/ <span class="c">(optional)</span>
+    story-bible.md       <span class="c">optional — characters, mascot, formats, idea bank</span>
     roadmap.md           <span class="c">ordered campaign queue (order: list)</span>
   <i>playbook.md</i>            <i>THE LEARNING LEDGER — read at C.0, every campaign</i>
   <b>studio/</b>
     creatives/           <span class="c">React templates + render script</span>
-    video/               <span class="c">Remotion project</span>
+    video/               <span class="c">Remotion project — final assembly</span>
+    animation/           <span class="c">optional — Blender helpers, mascot, scene scripts</span>
   <b>campaigns/NN-&lt;slug&gt;/</b>
     brief.md  strategy.md  calendar.csv
     creative-brief.md    <span class="c">FROZEN before production — every deliverable, by ID</span>
@@ -551,11 +554,13 @@ flowchart TD
         F1A["F.1a market-research<br/>market-researcher"]
         F1B["F.1b social-research<br/>market-researcher"]
         F2["F.2 brand-strategy + voice-guide<br/>brand-strategist"]
-        GA2{{"GATE · CLIENT<br/>positioning + voice"}}
+        F2C["F.2c story-bible ◇<br/>story-writer"]
+        GA2{{"GATE · CLIENT<br/>positioning + voice + story bible"}}
         F3A["F.3a brand-kit<br/>graphic-designer"]
         F3B["F.3b design-templates<br/>graphic-designer"]
         F3C["F.3c video-foundation<br/>video-producer"]
-        GA3{{"GATE · CLIENT<br/>brand kit + templates"}}
+        F3D["F.3d animation-foundation ◇<br/>animator"]
+        GA3{{"GATE · CLIENT<br/>brand kit + templates + mascot"}}
         F4["F.4 campaign-roadmap<br/>account-manager + campaign-strategist"]
         GA4{{"GATE · CLIENT<br/>campaign queue"}}
 
@@ -565,8 +570,10 @@ flowchart TD
         F1A --> F2
         F1B --> F2
         F2 --> GA2 --> F3A
+        F2 -.if story or mascot.-> F2C --> GA2
         F3A --> F3B --> GA3
         F3A --> F3C --> GA3
+        F3A -.if animation or mascot.-> F3D --> GA3
         GA3 --> F4 --> GA4
     end
 
@@ -581,8 +588,11 @@ flowchart TD
         GB2{{"GATE · YOU<br/>KPIs, mix, budget, calendar"}}
         C3["C.3 creative-brief<br/>campaign-strategist"]
         GB3{{"GATE · YOU<br/>CREATIVE BRIEF FROZEN"}}
+        C4S["C.4a write-story ◇<br/>story-writer"]
         C4A["C.4a write-script → write-copy<br/>copywriter"]
         C4B["C.4b produce-creatives<br/>graphic-designer"]
+        C4N["C.4c animate ◇<br/>animator"]
+        GAN{{"GATE · YOU<br/>animatic approved"}}
         C4C["C.4c produce-video / edit-footage<br/>video-producer"]
         C4D["C.4d ads-plan<br/>performance-marketer"]
         AM["amend-brief<br/>logged, owners notified"]
@@ -595,10 +605,14 @@ flowchart TD
 
         C0 --> C1 --> GB1 --> C2 --> GB2 --> C3 --> GB3
         GB3 --> C4A
+        GB3 -.Story: yes.-> C4S
         GB3 --> C4B
         GB3 --> C4C
         GB3 --> C4D
         C4A -.locked scripts.-> C4C
+        C4S -.locked stories.-> C4C
+        C4S -.locked stories.-> C4N
+        C4N --> GAN -.clips.-> C4C
         C4A -.blocked.-> AM
         C4B -.blocked.-> AM
         C4C -.blocked.-> AM
@@ -690,10 +704,18 @@ flowchart TD
             <div class="stage-out">Tone by example — this-not-that pairs, real lines, banned words, per-platform register.</div>
           </div>
         </div>
+        <div class="stage">
+          <div class="stage-code">F.2c ◇</div>
+          <div class="stage-agent">story-writer</div>
+          <div class="stage-body">
+            <div class="stage-skills"><span class="skill">story-bible</span></div>
+            <div class="stage-out">Optional — runs if the client wants story or a mascot. Why stories, the intended viewer, mascot and recurring characters, settings, story formats, tone and cultural rules, production limits, and an idea bank.</div>
+          </div>
+        </div>
 
         <div class="gate">
           <span class="gate-label">Gate · Client</span>
-          <span class="gate-text">Positioning, pillars, claims policy, and voice approved.</span>
+          <span class="gate-text">Positioning, pillars, claims policy, voice, and (if F.2c ran) the story bible approved.</span>
         </div>
 
         <div class="stage">
@@ -705,7 +727,7 @@ flowchart TD
           </div>
         </div>
 
-        <div class="parallel-flag">Two studios, one set of tokens</div>
+        <div class="parallel-flag">Up to three studios, one set of tokens</div>
         <div class="parallel">
           <div class="stage">
             <div class="stage-code">F.3b</div>
@@ -720,14 +742,22 @@ flowchart TD
             <div class="stage-agent">video-producer</div>
             <div class="stage-body">
               <div class="stage-skills"><span class="skill">video-foundation</span></div>
-              <div class="stage-out">Remotion project importing the same tokens: BrandIntro, BrandOutro, LowerThird, word-level Captions; whisper.cpp installed.</div>
+              <div class="stage-out">Remotion project importing the same tokens: BrandIntro, BrandOutro, LowerThird, word-level Captions, AnimationClip wrapper; whisper.cpp installed.</div>
+            </div>
+          </div>
+          <div class="stage">
+            <div class="stage-code">F.3d ◇</div>
+            <div class="stage-agent">animator</div>
+            <div class="stage-body">
+              <div class="stage-skills"><span class="skill">animation-foundation</span></div>
+              <div class="stage-out">Optional — runs if the client wants animation or a mascot. Blender helpers on the same tokens, 3D and 2D looks, mascot and characters as scripts, mascot poses for the brand kit, headless render script.</div>
             </div>
           </div>
         </div>
 
         <div class="gate">
           <span class="gate-label">Gate · Client</span>
-          <span class="gate-text">Brand kit, template previews, and brand intro/outro approved.</span>
+          <span class="gate-text">Brand kit, template previews, brand intro/outro, and (if F.3d ran) mascot, poses, and animation samples approved.</span>
         </div>
 
         <div class="stage">
@@ -802,11 +832,19 @@ flowchart TD
 
         <div class="gate freeze">
           <span class="gate-label">Gate · You</span>
-          <span class="gate-text">Creative brief frozen. This gate is what makes four-way parallel production safe.</span>
+          <span class="gate-text">Creative brief frozen — with <code>Story</code> and <code>Mascot</code> asked per deliverable when they are on. This gate is what makes parallel production safe.</span>
         </div>
 
         <div class="parallel-flag">Parallel production</div>
         <div class="parallel">
+          <div class="stage">
+            <div class="stage-code">C.4a ◇</div>
+            <div class="stage-agent">story-writer</div>
+            <div class="stage-body">
+              <div class="stage-skills"><span class="skill">write-story</span></div>
+              <div class="stage-out">Scripts for <code>Story: yes</code> deliverables, stock or animated, locked first. Stock stories get a footage check from video-producer before lock.</div>
+            </div>
+          </div>
           <div class="stage">
             <div class="stage-code">C.4a</div>
             <div class="stage-agent">copywriter</div>
@@ -824,11 +862,19 @@ flowchart TD
             </div>
           </div>
           <div class="stage">
+            <div class="stage-code">C.4c ◇</div>
+            <div class="stage-agent">animator</div>
+            <div class="stage-body">
+              <div class="stage-skills"><span class="skill">animate</span></div>
+              <div class="stage-out">Locked story → shot list → cheap animatic → <b>you approve the animatic</b> → headless Blender render → clean clips, no text. Mascot poses on request.</div>
+            </div>
+          </div>
+          <div class="stage">
             <div class="stage-code">C.4c</div>
             <div class="stage-agent">video-producer</div>
             <div class="stage-body">
               <div class="stage-skills"><span class="skill">produce-video</span><span class="skill">edit-footage</span></div>
-              <div class="stage-out">Motion: locked script → storyboard → ElevenLabs voiceover (Kokoro fallback) → captions → Remotion → every ratio. Footage: proxies → log → transcript paper edit → EDL → cleanup → subject-tracked reframe. Raw files read-only.</div>
+              <div class="stage-out">Animation: assembles animator's clips with text, VO, captions, music, end card. Motion: locked script → storyboard → ElevenLabs voiceover (Kokoro fallback) → captions → Remotion → every ratio. Footage: proxies → log → transcript paper edit → EDL → cleanup → subject-tracked reframe. Raw files read-only.</div>
             </div>
           </div>
           <div class="stage">
@@ -951,13 +997,23 @@ flowchart TD
           <div class="agent-skills"><span>write-script</span><span>write-copy</span><span>fix-review</span></div>
         </div>
         <div class="agent">
+          <div class="agent-top"><h3>story-writer ◇</h3><span class="model">opus</span></div>
+          <p>Story bible, mascot personality, and the scripts of <code>Story: yes</code> deliverables. Optional per client.</p>
+          <div class="agent-skills"><span>story-bible</span><span>write-story</span><span>fix-review</span></div>
+        </div>
+        <div class="agent">
           <div class="agent-top"><h3>graphic-designer</h3><span class="model">sonnet</span></div>
-          <p>Brand kit, React templates, and high-res static creatives. Tokens only; no AI text or logos.</p>
+          <p>Brand kit, React templates, and high-res static creatives. Tokens only; no AI text or logos. Mascot usage rules.</p>
           <div class="agent-skills"><span>brand-kit</span><span>design-templates</span><span>produce-creatives</span><span>fix-review</span></div>
         </div>
         <div class="agent">
+          <div class="agent-top"><h3>animator ◇</h3><span class="model">opus</span></div>
+          <p>Blender studio, 2D and 3D looks, mascot and characters, animatics, and clean clips. Optional per client.</p>
+          <div class="agent-skills"><span>animation-foundation</span><span>animate</span><span>fix-review</span></div>
+        </div>
+        <div class="agent">
           <div class="agent-top"><h3>video-producer</h3><span class="model">sonnet</span></div>
-          <p>Remotion studio, motion videos, and raw footage edits. Voiceover only on locked scripts.</p>
+          <p>Remotion studio, motion videos, raw footage edits, and final assembly of animated videos. Voiceover only on locked scripts.</p>
           <div class="agent-skills"><span>video-foundation</span><span>produce-video</span><span>edit-footage</span><span>fix-review</span></div>
         </div>
         <div class="agent">
@@ -979,7 +1035,7 @@ flowchart TD
     </section>
 
     <section id="skills">
-      <h2>Skill index <span class="h2-note">27 skills · when each fires</span></h2>
+      <h2>Skill index <span class="h2-note">31 skills · when each fires</span></h2>
       <div class="table-wrap">
         <table>
           <thead>
@@ -991,28 +1047,32 @@ flowchart TD
             <tr class="phase-a"><td class="num">03</td><td class="sk">social-research</td><td class="ag">market-researcher</td><td class="st">F.1b</td><td class="io">intake + competitor list → <code>social-research.md</code>, <code>foundation/research/raw/</code></td></tr>
             <tr class="phase-a"><td class="num">04</td><td class="sk">brand-strategy</td><td class="ag">brand-strategist</td><td class="st">F.2a</td><td class="io">intake + research → <code>brand-strategy.md</code></td></tr>
             <tr class="phase-a"><td class="num">05</td><td class="sk">voice-guide</td><td class="ag">brand-strategist</td><td class="st">F.2b</td><td class="io">brand strategy + social research → <code>voice-guide.md</code></td></tr>
-            <tr class="phase-a"><td class="num">06</td><td class="sk">brand-kit</td><td class="ag">graphic-designer</td><td class="st">F.3a</td><td class="io">brand strategy + client assets → <code>brand-kit/</code></td></tr>
-            <tr class="phase-a"><td class="num">07</td><td class="sk">design-templates</td><td class="ag">graphic-designer</td><td class="st">F.3b</td><td class="io">brand kit + format mix → <code>studio/creatives/</code></td></tr>
-            <tr class="phase-a"><td class="num">08</td><td class="sk">video-foundation</td><td class="ag">video-producer</td><td class="st">F.3c</td><td class="io">brand kit + voice → <code>studio/video/</code></td></tr>
-            <tr class="phase-a"><td class="num">09</td><td class="sk">campaign-roadmap</td><td class="ag">account-manager + campaign-strategist</td><td class="st">F.4</td><td class="io">all foundation → <code>roadmap.md</code>, <code>playbook.md</code></td></tr>
-            <tr><td class="num">10</td><td class="sk">campaign-brief</td><td class="ag">account-manager</td><td class="st">C.1</td><td class="io">roadmap + playbook + client input → <code>brief.md</code></td></tr>
-            <tr><td class="num">11</td><td class="sk">campaign-strategy</td><td class="ag">campaign-strategist</td><td class="st">C.2</td><td class="io">brief + foundation + playbook → <code>strategy.md</code> (forecast, capacity, unit economics)</td></tr>
-            <tr><td class="num">12</td><td class="sk">content-calendar</td><td class="ag">campaign-strategist</td><td class="st">C.2</td><td class="io">strategy + social research → <code>calendar.csv</code></td></tr>
-            <tr><td class="num">13</td><td class="sk">creative-brief</td><td class="ag">campaign-strategist</td><td class="st">C.3</td><td class="io">strategy + calendar → <code>creative-brief.md</code> (frozen)</td></tr>
-            <tr><td class="num">14</td><td class="sk">amend-brief</td><td class="ag">campaign-strategist</td><td class="st">C.4 ↺</td><td class="io">blocker → amendment + changelog, re-freeze</td></tr>
-            <tr><td class="num">15</td><td class="sk">write-script</td><td class="ag">copywriter</td><td class="st">C.4a</td><td class="io">creative brief + voice → <code>copy/scripts/&lt;id&gt;.md</code></td></tr>
-            <tr><td class="num">16</td><td class="sk">write-copy</td><td class="ag">copywriter</td><td class="st">C.4a</td><td class="io">creative brief + voice + strategy → <code>copy/&lt;id&gt;.md</code></td></tr>
-            <tr><td class="num">17</td><td class="sk">produce-creatives</td><td class="ag">graphic-designer</td><td class="st">C.4b</td><td class="io">creative brief + copy + brand kit → <code>design/&lt;id&gt;/</code></td></tr>
-            <tr><td class="num">18</td><td class="sk">produce-video</td><td class="ag">video-producer</td><td class="st">C.4c</td><td class="io">creative brief + scripts + brand kit → <code>video/</code></td></tr>
-            <tr><td class="num">19</td><td class="sk">edit-footage</td><td class="ag">video-producer</td><td class="st">C.4c</td><td class="io">creative brief + <code>video/raw/</code> + scripts → <code>video/</code></td></tr>
-            <tr><td class="num">20</td><td class="sk">ads-plan</td><td class="ag">performance-marketer</td><td class="st">C.4d</td><td class="io">strategy + creative brief + personas → <code>ads/plan.md</code>, <code>utm-sheet.csv</code></td></tr>
-            <tr><td class="num">21</td><td class="sk">ads-export</td><td class="ag">performance-marketer</td><td class="st">C.5</td><td class="io">plan + copy + design + renders → import files, <code>launch-checklist.md</code></td></tr>
-            <tr><td class="num">22</td><td class="sk">brand-review</td><td class="ag">brand-reviewer</td><td class="st">C.6</td><td class="io">every deliverable + foundation + playbook → <code>review-log.md</code></td></tr>
-            <tr><td class="num">23</td><td class="sk">fix-review</td><td class="ag">copywriter, graphic-designer, video-producer, performance-marketer</td><td class="st">C.6 ↺</td><td class="io"><code>review-log.md</code> → fixed deliverables + fix notes</td></tr>
-            <tr><td class="num">24</td><td class="sk">tracking-check</td><td class="ag">analytics-reporter</td><td class="st">C.7</td><td class="io">KPIs + UTM sheet → <code>tracking-check.md</code></td></tr>
-            <tr><td class="num">25</td><td class="sk">approval-pack</td><td class="ag">account-manager</td><td class="st">C.8</td><td class="io">everything in the campaign → <code>approval/index.html</code>, <code>approval.md</code></td></tr>
-            <tr><td class="num">26</td><td class="sk">campaign-report</td><td class="ag">analytics-reporter</td><td class="st">C.9</td><td class="io">strategy + GA4 + ad exports → <code>report.md</code>, <code>report.html</code></td></tr>
-            <tr><td class="num">27</td><td class="sk">close-campaign</td><td class="ag">analytics-reporter</td><td class="st">C.10</td><td class="io">report + review log + gate decisions (C.2–C.8) + foundation → <code>summary.md</code>, <code>playbook.md</code>, retired-wording fixes</td></tr>
+            <tr class="phase-a"><td class="num">06</td><td class="sk">story-bible ◇</td><td class="ag">story-writer</td><td class="st">F.2c</td><td class="io">strategy + voice + research → <code>story-bible.md</code></td></tr>
+            <tr class="phase-a"><td class="num">07</td><td class="sk">brand-kit</td><td class="ag">graphic-designer</td><td class="st">F.3a</td><td class="io">brand strategy + client assets → <code>brand-kit/</code></td></tr>
+            <tr class="phase-a"><td class="num">08</td><td class="sk">design-templates</td><td class="ag">graphic-designer</td><td class="st">F.3b</td><td class="io">brand kit + format mix → <code>studio/creatives/</code></td></tr>
+            <tr class="phase-a"><td class="num">09</td><td class="sk">video-foundation</td><td class="ag">video-producer</td><td class="st">F.3c</td><td class="io">brand kit + voice → <code>studio/video/</code></td></tr>
+            <tr class="phase-a"><td class="num">10</td><td class="sk">animation-foundation ◇</td><td class="ag">animator</td><td class="st">F.3d</td><td class="io">brand kit + story bible → <code>studio/animation/</code>, <code>brand-kit/mascot/</code></td></tr>
+            <tr class="phase-a"><td class="num">11</td><td class="sk">campaign-roadmap</td><td class="ag">account-manager + campaign-strategist</td><td class="st">F.4</td><td class="io">all foundation → <code>roadmap.md</code>, <code>playbook.md</code></td></tr>
+            <tr><td class="num">12</td><td class="sk">campaign-brief</td><td class="ag">account-manager</td><td class="st">C.1</td><td class="io">roadmap + playbook + client input → <code>brief.md</code></td></tr>
+            <tr><td class="num">13</td><td class="sk">campaign-strategy</td><td class="ag">campaign-strategist</td><td class="st">C.2</td><td class="io">brief + foundation + playbook → <code>strategy.md</code> (forecast, capacity, unit economics)</td></tr>
+            <tr><td class="num">14</td><td class="sk">content-calendar</td><td class="ag">campaign-strategist</td><td class="st">C.2</td><td class="io">strategy + social research → <code>calendar.csv</code></td></tr>
+            <tr><td class="num">15</td><td class="sk">creative-brief</td><td class="ag">campaign-strategist</td><td class="st">C.3</td><td class="io">strategy + calendar → <code>creative-brief.md</code> (frozen)</td></tr>
+            <tr><td class="num">16</td><td class="sk">amend-brief</td><td class="ag">campaign-strategist</td><td class="st">C.4 ↺</td><td class="io">blocker → amendment + changelog, re-freeze</td></tr>
+            <tr><td class="num">17</td><td class="sk">write-story ◇</td><td class="ag">story-writer</td><td class="st">C.4a</td><td class="io">creative brief + story bible → <code>copy/scripts/&lt;id&gt;.md</code> (Story: yes)</td></tr>
+            <tr><td class="num">18</td><td class="sk">write-script</td><td class="ag">copywriter</td><td class="st">C.4a</td><td class="io">creative brief + voice → <code>copy/scripts/&lt;id&gt;.md</code></td></tr>
+            <tr><td class="num">19</td><td class="sk">write-copy</td><td class="ag">copywriter</td><td class="st">C.4a</td><td class="io">creative brief + voice + strategy → <code>copy/&lt;id&gt;.md</code></td></tr>
+            <tr><td class="num">20</td><td class="sk">produce-creatives</td><td class="ag">graphic-designer</td><td class="st">C.4b</td><td class="io">creative brief + copy + brand kit → <code>design/&lt;id&gt;/</code></td></tr>
+            <tr><td class="num">21</td><td class="sk">animate ◇</td><td class="ag">animator</td><td class="st">C.4c</td><td class="io">locked script + story bible + studio → <code>animation/</code> shot list, animatic, clips</td></tr>
+            <tr><td class="num">22</td><td class="sk">produce-video</td><td class="ag">video-producer</td><td class="st">C.4c</td><td class="io">creative brief + scripts + brand kit + animation clips → <code>video/</code></td></tr>
+            <tr><td class="num">23</td><td class="sk">edit-footage</td><td class="ag">video-producer</td><td class="st">C.4c</td><td class="io">creative brief + <code>video/raw/</code> + scripts → <code>video/</code></td></tr>
+            <tr><td class="num">24</td><td class="sk">ads-plan</td><td class="ag">performance-marketer</td><td class="st">C.4d</td><td class="io">strategy + creative brief + personas → <code>ads/plan.md</code>, <code>utm-sheet.csv</code></td></tr>
+            <tr><td class="num">25</td><td class="sk">ads-export</td><td class="ag">performance-marketer</td><td class="st">C.5</td><td class="io">plan + copy + design + renders → import files, <code>launch-checklist.md</code></td></tr>
+            <tr><td class="num">26</td><td class="sk">brand-review</td><td class="ag">brand-reviewer</td><td class="st">C.6</td><td class="io">every deliverable + foundation + playbook → <code>review-log.md</code></td></tr>
+            <tr><td class="num">27</td><td class="sk">fix-review</td><td class="ag">copywriter, story-writer, graphic-designer, animator, video-producer, performance-marketer</td><td class="st">C.6 ↺</td><td class="io"><code>review-log.md</code> → fixed deliverables + fix notes</td></tr>
+            <tr><td class="num">28</td><td class="sk">tracking-check</td><td class="ag">analytics-reporter</td><td class="st">C.7</td><td class="io">KPIs + UTM sheet → <code>tracking-check.md</code></td></tr>
+            <tr><td class="num">29</td><td class="sk">approval-pack</td><td class="ag">account-manager</td><td class="st">C.8</td><td class="io">everything in the campaign → <code>approval/index.html</code>, <code>approval.md</code></td></tr>
+            <tr><td class="num">30</td><td class="sk">campaign-report</td><td class="ag">analytics-reporter</td><td class="st">C.9</td><td class="io">strategy + GA4 + ad exports → <code>report.md</code>, <code>report.html</code></td></tr>
+            <tr><td class="num">31</td><td class="sk">close-campaign</td><td class="ag">analytics-reporter</td><td class="st">C.10</td><td class="io">report + review log + gate decisions (C.2–C.8) + foundation → <code>summary.md</code>, <code>playbook.md</code>, retired-wording fixes</td></tr>
           </tbody>
         </table>
       </div>
@@ -1052,6 +1112,7 @@ flowchart TD
             <tr><td>Stock imagery and footage</td><td class="io">Pexels / Pixabay / Unsplash APIs</td><td class="io">—</td></tr>
             <tr><td>AI images / b-roll</td><td class="io">—</td><td class="io">fal.ai / Replicate (pay per use)</td></tr>
             <tr><td>Video</td><td class="io">Remotion, ffmpeg, whisper.cpp, MediaPipe</td><td class="io">—</td></tr>
+            <tr><td>Animation (optional)</td><td class="io">Blender 4.2+ headless, Blender MCP (installed by the user)</td><td class="io">Asset libraries and 3D generation via the Blender MCP</td></tr>
             <tr><td>Voiceover</td><td class="io">ElevenLabs MCP free tier, Kokoro TTS fallback</td><td class="io">Paid ElevenLabs plan</td></tr>
             <tr><td>Analytics</td><td class="io">Google Analytics MCP, Meta / TikTok / Google Ads exports, YouTube Studio exports</td><td class="io">Ads platform MCPs</td></tr>
             <tr><td>Content calendar</td><td class="io"><code>calendar.csv</code> in the spine</td><td class="io">Notion / Google Sheets sync</td></tr>
@@ -1087,7 +1148,7 @@ claude</div>
     </section>
 
     <footer>
-      <span>marketing-fleet v0.3.0 · 10 agents · 27 skills · 29 templates · 3 commands</span>
+      <span>marketing-fleet v0.4.0 · 12 agents · 31 skills · 32 templates · 3 commands</span>
       <span>github.com/ahsuniqbal/marketing-fleet</span>
     </footer>
   </main>

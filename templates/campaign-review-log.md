@@ -32,8 +32,8 @@ escalate to the human.
 
 ### REV-<NN>-001 — <what is wrong, as observed> · blocker
 
-**Status:** open · **Owner:** copywriter / graphic-designer / video-producer /
-performance-marketer / campaign-strategist
+**Status:** open · **Owner:** copywriter / story-writer / graphic-designer / animator /
+video-producer / performance-marketer / campaign-strategist
 **Deliverable:** `<NN>-<format>-<seq>` (ratios / variants affected) · **Area:** voice / claims /
 brand kit / spelling / specs / copy limits / license / ads files / playbook
 **Found in:** run 1

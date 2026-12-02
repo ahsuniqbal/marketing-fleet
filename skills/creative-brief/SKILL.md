@@ -14,7 +14,8 @@ description: Author and freeze the campaign's creative brief — message hierarc
 
 ## Why freeze
 
-C.4 runs four agents at once: copywriter, graphic-designer, video-producer, performance-marketer.
+C.4 runs four agents at once: copywriter, graphic-designer, video-producer, performance-marketer —
+plus story-writer and animator when CONVENTIONS "Animation & story" turns them on.
 They can only work in parallel if they agree on what is being made. The frozen deliverables table
 is that agreement — the marketing equivalent of a frozen API contract. After the freeze, any
 change goes through `amend-brief`. No exceptions, no "small tweaks" in chat.
@@ -46,15 +47,32 @@ change goes through `amend-brief`. No exceptions, no "small tweaks" in chat.
    - **Long-form YouTube** (`video`) is a bigger unit of work: script, edit, a thumbnail (owner
      graphic-designer, 2 variants for YouTube's thumbnail test), and copy for title, description
      with chapters, and tags. Budget its due date accordingly — usually footage or hybrid mode.
-6. **Visual direction.** Name the existing templates to use. A new template is allowed only with a
+   - **Animation** is a fourth mode, available only if CONVENTIONS **Animation & story** has
+     animated videos on. Name the look (3d / 2d; default from CONVENTIONS). Owners:
+     `animator` (clips) + `video-producer` (assembly) + `copywriter` (captions). Animated
+     deliverables take the longest in C.4 — shot list, animatic gate, render — so give them the
+     earliest script date and the latest due date the review time allows.
+6. **Story and mascot — ask the user, per deliverable.** Only when CONVENTIONS turns them on.
+   - **Story** (story on): for every video deliverable, propose `yes` or `no` starting from the
+     CONVENTIONS default, and ask the user to confirm or change each one. `Story: yes` means
+     `story-writer` writes and locks its script (`write-story`); `Story: no` means `copywriter`
+     does (`write-script`). Story on a stock-footage video (`motion` mode) is allowed only if
+     CONVENTIONS lists stock or both; on an `animation` video only if it lists animated or both.
+   - **Mascot** (mascot yes): ask the user, deliverable by deliverable — videos and statics — 
+     whether the mascot appears. Never assume it from the previous campaign. `Mascot: yes` on a
+     static adds graphic-designer's use of a pose from `brand-kit/mascot/`; on a video, the
+     story or script must include it.
+   Record each answer in the deliverables table. A `Story` or `Mascot` cell left blank is a gap,
+   and the brief does not freeze with gaps.
+7. **Visual direction.** Name the existing templates to use. A new template is allowed only with a
    reason; it is built inside `produce-creatives` and goes in the playbook at close.
-7. **Ad-account export templates.** If the ads plan has paid placements, check for
+8. **Ad-account export templates.** If the ads plan has paid placements, check for
    `ads/templates/meta-export.csv`, `ads/templates/tiktok-template.*`, and
    `ads/templates/google-editor-export.csv` — for the paid platforms in scope (`ads-export`
    cannot build import files without them). If absent, add a client/user ask to the brief's open
    items with a due date before C.5, so it is not discovered at the approval pack.
-8. **Freeze.** Set `Frozen: <date>`, add an empty Changelog, get approval, and tell all four C.4
-   agents the brief is frozen.
+9. **Freeze.** Set `Frozen: <date>`, add an empty Changelog, get approval, and tell every C.4
+   agent the brief is frozen — including story-writer and animator when they have deliverables.
 
 ## Checklist
 
@@ -66,10 +84,13 @@ change goes through `amend-brief`. No exceptions, no "small tweaks" in chat.
 - [ ] Copy field keys listed per deliverable
 - [ ] Video mode, footage status, cross-post platforms, and music source listed per video deliverable
 - [ ] Every long-form `video` has a thumbnail row owner and title/description/tags copy needs
+- [ ] Animation mode used only if CONVENTIONS turns it on; look named; due date allows the animatic gate
+- [ ] Story on: every video row has `Story: yes/no`, confirmed by the user
+- [ ] Mascot on: every row has `Mascot: yes/no`, asked of the user for this campaign
 - [ ] Templates named; any new template justified
 - [ ] Ad-account export templates present, or requested with a due date before C.5
 - [ ] `Frozen:` date set and Changelog section present
-- [ ] All four C.4 agents notified
+- [ ] Every C.4 agent with a deliverable notified
 
 ## Failure modes
 
@@ -81,6 +102,7 @@ change goes through `amend-brief`. No exceptions, no "small tweaks" in chat.
 
 ## Handoff
 
-🚦 Brief frozen. C.4 starts in parallel: `write-script` then `write-copy` (copywriter),
-`produce-creatives` (graphic-designer), `produce-video` / `edit-footage` (video-producer),
+🚦 Brief frozen. C.4 starts in parallel: `write-story` (story-writer, `Story: yes` IDs),
+`write-script` then `write-copy` (copywriter), `produce-creatives` (graphic-designer),
+`animate` (animator, `animation` IDs), `produce-video` / `edit-footage` (video-producer),
 `ads-plan` (performance-marketer).

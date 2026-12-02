@@ -21,7 +21,10 @@ is an hour video waits.
 ## Procedure
 
 1. **One script per video deliverable ID** in the creative brief. Variants (alternate hooks) live
-   in the same file, not in new files.
+   in the same file, not in new files. Skip every ID the brief marks `Story: yes` — its script
+   belongs to `story-writer` (`write-story`). You still write its captions and titles in
+   `write-copy`. If a `Mascot: yes` ID is yours, the mascot appears in the script, in character
+   as `foundation/story-bible.md` describes it.
 2. **Hook first, 0–3 seconds.** The scroll decision happens here. Start from proven patterns in
    `social-research.md` and `playbook.md`; name which pattern you used. The hook works with sound
    off — on-screen text carries it alone.
