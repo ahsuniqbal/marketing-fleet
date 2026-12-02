@@ -51,7 +51,9 @@ month six has the same mascot, light, and colour as month one.
 
 1. **Folder.** `studio/animation/` with `lib/`, `characters/`, `props/`, `campaigns/`,
    `samples/`, `scripts/`, and `out/` (gitignored). Name the helper module after the client slug
-   (`lib/<slug>3d.py`) so scripts read `import <slug>3d as L`.
+   with every hyphen turned into an underscore — Python cannot import a hyphenated name — e.g.
+   slug `acme-toys` → `lib/acme_toys3d.py`, imported as `import acme_toys3d as L`. Scene scripts
+   add `lib/` to `sys.path` before the import.
 2. **Core helpers** in `lib/`:
    - `args()` — `--out`, `--frames`, `--size WxH`, `--samples`, `--style 3d|2d` after `--`
    - `reset(args)` — empty factory scene, size, fps from CONVENTIONS, engine (Eevee by default),
